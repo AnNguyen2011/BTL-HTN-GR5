@@ -1,0 +1,59 @@
+../Core/Inc/Arduino.h:43:8:void SerialPort::print(const char*)	2
+../Core/Inc/Arduino.h:52:8:void SerialPort::println()	1
+../Core/Inc/washer_core.h:132:17:uint16_t wd::planMinutes(uint8_t)	3
+../Core/Inc/washer_core.h:137:13:bool wd::needsDetergent(uint8_t)	1
+../Core/Inc/washer_core.h:141:13:bool wd::isActive(uint8_t)	1
+../Core/Inc/washer_core.h:362:11:uint8_t wd::WasherDryer::shownProgram() const	3
+../Core/Inc/washer_core.h:142:13:bool wd::isIdle(uint8_t)	2
+../Core/Inc/washer_core.h:345:9:float wd::WasherDryer::remainingS() const	5
+../Core/Inc/washer_core.h:374:9:float wd::WasherDryer::dryBase(uint8_t) const	4
+../Core/Inc/washer_core.h:381:9:float wd::WasherDryer::dryTemp(uint8_t) const	4
+../Core/Inc/washer_core.h:392:11:uint8_t wd::WasherDryer::alarmBits() const	5
+../Core/Inc/washer_core.h:439:9:float wd::WasherDryer::rand01()	1
+../Core/Inc/washer_core.h:445:8:void wd::WasherDryer::event(uint8_t, int16_t, int16_t)	3
+../Core/Inc/washer_core.h:207:11:uint8_t wd::WasherDryer::setDryTemp(float, float)	6
+../Core/Inc/washer_core.h:285:11:uint8_t wd::WasherDryer::resume()	3
+../Core/Inc/washer_core.h:279:11:uint8_t wd::WasherDryer::pause()	3
+../Core/Inc/washer_core.h:267:11:uint8_t wd::WasherDryer::cancelTimer()	2
+../Core/Inc/washer_core.h:317:11:uint8_t wd::WasherDryer::simulateFault(uint8_t)	5
+../Core/Inc/washer_core.h:452:8:void wd::WasherDryer::resetCycle()	1
+../Core/Inc/washer_core.h:493:8:void wd::WasherDryer::enterStep(uint8_t)	5
+../Core/Inc/washer_core.h:224:11:uint8_t wd::WasherDryer::start(uint8_t)	14
+../Core/Inc/washer_core.h:485:8:void wd::WasherDryer::startRecovery()	4
+../Core/Inc/washer_core.h:502:8:void wd::WasherDryer::nextStep()	3
+../Core/Inc/washer_core.h:510:8:void wd::WasherDryer::fault(uint8_t)	1
+../Core/Inc/washer_core.h:528:8:void wd::WasherDryer::step(float)	88
+../Core/Src/washer_app.cpp:82:9:Line& Line::P(const char*)	3
+../Core/Src/washer_app.cpp:83:9:Line& Line::T(const char* const*, uint8_t)	1
+../Core/Src/washer_app.cpp:84:9:Line& Line::C(char)	2
+../Core/Src/washer_app.cpp:85:9:Line& Line::U(uint16_t, uint8_t, char)	4
+../Core/Src/washer_app.cpp:107:6:void beep(uint16_t)	1
+../Core/Src/washer_app.cpp:111:9:int16_t adcRead(uint8_t)	1
+../Core/Src/washer_app.cpp:127:6:void printField(int32_t)	1
+../Core/Src/washer_app.cpp:128:6:void printX(float, float)	1
+../Core/Src/washer_app.cpp:131:6:void printP(const char*)	1
+../Core/Src/washer_app.cpp:132:6:void printT(const char* const*, uint8_t)	1
+../Core/Src/washer_app.cpp:133:6:void print1(float)	1
+../Core/Src/washer_app.cpp:134:6:void vtSummary()	2
+../Core/Src/washer_app.cpp:144:6:void vtReport()	12
+../Core/Src/washer_app.cpp:196:6:void report()	16
+../Core/Src/washer_app.cpp:218:6:void printEvent(const wd::Event&)	25
+../Core/Src/washer_app.cpp:250:6:void flushEvents()	5
+../Core/Src/washer_app.cpp:273:9:uint8_t methodId(const char*)	6
+../Core/Src/washer_app.cpp:358:9:uint8_t decodeButton(int16_t)	6
+../Core/Src/washer_app.cpp:445:6:void updateOutputs(uint32_t)	8
+../Core/Src/washer_app.cpp:459:6:void lcdShow(const Line&, const Line&)	7
+../Core/Src/washer_app.cpp:466:9:uint8_t hardwareWarning()	4
+../Core/Src/washer_app.cpp:472:6:void updateLcd()	19
+../Core/Src/washer_app.cpp:503:6:void readSensors()	5
+../Core/Inc/Arduino.h:53:30:void SerialPort::println(T) [with T = const char*]	1
+../Core/Src/washer_app.cpp:261:6:void diag()	4
+../Core/Src/washer_app.cpp:513:6:void selfTest()	4
+../Core/Src/washer_app.cpp:533:6:void setup()	4
+../Core/Src/washer_app.cpp:282:6:void runCommand(uint8_t, const char*)	86
+../Core/Src/washer_app.cpp:368:6:void onButton(uint8_t)	6
+../Core/Src/washer_app.cpp:397:6:void scanButtons()	9
+../Core/Src/washer_app.cpp:379:6:void scanDoor()	4
+../Core/Src/washer_app.cpp:431:6:void readSerial()	8
+../Core/Src/washer_app.cpp:553:6:void loop()	7
+../Core/Src/washer_app.cpp:566:1:cpp)	1
