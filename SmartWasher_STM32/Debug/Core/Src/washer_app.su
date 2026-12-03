@@ -1,101 +1,61 @@
-D:\STM32CubeIDE_2.2.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740\tools\bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/include/c++/14.3.1/cmath:1175:3:constexpr bool std::isnan(float)	24	static
-../Core/Inc/Arduino.h:43:8:void SerialPort::print(const char*)	16	static
-../Core/Inc/Arduino.h:44:8:void SerialPort::print(char)	16	static
-../Core/Inc/Arduino.h:46:8:void SerialPort::print(int)	16	static
-../Core/Inc/Arduino.h:49:8:void SerialPort::print(int16_t)	16	static
-../Core/Inc/Arduino.h:51:8:void SerialPort::print(uint8_t)	16	static
-../Core/Inc/Arduino.h:52:8:void SerialPort::println()	16	static
-../Core/Inc/LiquidCrystal.h:7:3:LiquidCrystal::LiquidCrystal(uint8_t, uint8_t, uint8_t, uint8_t, uint8_t, uint8_t)	16	static
-../Core/Inc/LiquidCrystal.h:12:8:void LiquidCrystal::print(const char*)	16	static
-../Core/Inc/washer_core.h:131:13:void wd::loadProgram(uint8_t, ProgramDef&)	16	static
-../Core/Inc/washer_core.h:132:17:uint16_t wd::planMinutes(uint8_t)	56	static
-../Core/Inc/washer_core.h:137:13:bool wd::needsDetergent(uint8_t)	48	static
-../Core/Inc/washer_core.h:140:13:bool wd::isRunning(uint8_t)	16	static
-../Core/Inc/washer_core.h:141:13:bool wd::isActive(uint8_t)	16	static
-../Core/Inc/washer_core.h:142:13:bool wd::isIdle(uint8_t)	16	static
-../Core/Inc/washer_core.h:179:12:wd::WasherDryer::WasherDryer(ClockFn, bool)	24	static
-../Core/Inc/washer_core.h:183:8:void wd::WasherDryer::begin()	16	static
-../Core/Inc/washer_core.h:192:8:void wd::WasherDryer::seed(uint32_t)	16	static
-../Core/Inc/washer_core.h:195:11:uint8_t wd::WasherDryer::selectProgram(uint8_t)	24	static
-../Core/Inc/washer_core.h:207:11:uint8_t wd::WasherDryer::setDryTemp(float, float)	48	static
-../Core/Inc/washer_core.h:219:11:uint8_t wd::WasherDryer::addDetergent()	16	static
-../Core/Inc/washer_core.h:224:11:uint8_t wd::WasherDryer::start(uint8_t)	32	static
-../Core/Inc/washer_core.h:239:11:uint8_t wd::WasherDryer::setTimerMinutes(float, uint8_t)	40	static
-../Core/Inc/washer_core.h:267:11:uint8_t wd::WasherDryer::cancelTimer()	16	static
-../Core/Inc/washer_core.h:273:11:uint8_t wd::WasherDryer::setIntensity(int)	16	static
-../Core/Inc/washer_core.h:279:11:uint8_t wd::WasherDryer::pause()	16	static
-../Core/Inc/washer_core.h:285:11:uint8_t wd::WasherDryer::resume()	16	static
-../Core/Inc/washer_core.h:298:11:uint8_t wd::WasherDryer::reset()	16	static
-../Core/Inc/washer_core.h:307:11:uint8_t wd::WasherDryer::openDoor()	16	static
-../Core/Inc/washer_core.h:308:11:uint8_t wd::WasherDryer::closeDoor()	16	static
-../Core/Inc/washer_core.h:310:11:uint8_t wd::WasherDryer::clearFault()	16	static
-../Core/Inc/washer_core.h:317:11:uint8_t wd::WasherDryer::simulateFault(uint8_t)	16	static
-../Core/Inc/washer_core.h:327:8:void wd::WasherDryer::logCmd(uint8_t, uint8_t, int16_t)	16	static
-../Core/Inc/washer_core.h:337:8:void wd::WasherDryer::setTimeScale(float)	16	static
-../Core/Inc/washer_core.h:340:8:void wd::WasherDryer::tick(float)	24	static
-../Core/Inc/washer_core.h:343:11:uint8_t wd::WasherDryer::ledMode() const	16	static
-../Core/Inc/washer_core.h:345:9:float wd::WasherDryer::remainingS() const	32	static
-../Core/Inc/washer_core.h:355:9:float wd::WasherDryer::progress() const	32	static
-../Core/Inc/washer_core.h:362:11:uint8_t wd::WasherDryer::shownProgram() const	16	static
-../Core/Inc/washer_core.h:368:11:uint8_t wd::WasherDryer::phaseCode() const	16	static
-../Core/Inc/washer_core.h:374:9:float wd::WasherDryer::dryBase(uint8_t) const	48	static
-../Core/Inc/washer_core.h:381:9:float wd::WasherDryer::dryTemp(uint8_t) const	24	static
-../Core/Inc/washer_core.h:385:9:float wd::WasherDryer::washTemp(uint8_t) const	48	static
-../Core/Inc/washer_core.h:392:11:uint8_t wd::WasherDryer::alarmBits() const	24	static
-../Core/Inc/washer_core.h:402:11:uint8_t wd::WasherDryer::detergentStatus() const	16	static
-../Core/Inc/washer_core.h:421:12:uint16_t wd::WasherDryer::timerMinutesLeft() const	16	static
-../Core/Inc/washer_core.h:424:8:bool wd::WasherDryer::popEvent(wd::Event&)	16	static
-../Core/Inc/washer_core.h:437:16:static float wd::WasherDryer::clampf(float, float, float)	24	static
-../Core/Inc/washer_core.h:439:9:float wd::WasherDryer::rand01()	16	static
-../Core/Inc/washer_core.h:440:9:float wd::WasherDryer::gauss(float)	24	static
-../Core/Inc/washer_core.h:445:8:void wd::WasherDryer::event(uint8_t, int16_t, int16_t)	32	static
-../Core/Inc/washer_core.h:452:8:void wd::WasherDryer::resetCycle()	16	static
-../Core/Inc/washer_core.h:463:11:uint8_t wd::WasherDryer::checkCanStart(uint8_t) const	16	static
-../Core/Inc/washer_core.h:470:8:void wd::WasherDryer::buildSteps(uint8_t)	56	static
-../Core/Inc/washer_core.h:485:8:void wd::WasherDryer::startRecovery()	16	static
-../Core/Inc/washer_core.h:493:8:void wd::WasherDryer::enterStep(uint8_t)	24	static
-../Core/Inc/washer_core.h:502:8:void wd::WasherDryer::nextStep()	16	static
-../Core/Inc/washer_core.h:504:8:void wd::WasherDryer::finish()	24	static
-../Core/Inc/washer_core.h:510:8:void wd::WasherDryer::fault(uint8_t)	16	static
-../Core/Inc/washer_core.h:515:8:void wd::WasherDryer::checkTimer(float)	32	static
-../Core/Inc/washer_core.h:528:8:void wd::WasherDryer::step(float)	112	static
-../Core/Src/washer_app.cpp:79:3:Line::Line()	16	static
-../Core/Src/washer_app.cpp:80:9:Line& Line::P(const char*)	16	static
-../Core/Src/washer_app.cpp:81:9:Line& Line::T(const char* const*, uint8_t)	24	static
-../Core/Src/washer_app.cpp:82:9:Line& Line::C(char)	16	static
-../Core/Src/washer_app.cpp:83:9:Line& Line::U(uint16_t, uint8_t, char)	24	static
-../Core/Src/washer_app.cpp:90:9:Line& Line::Fill(uint8_t)	16	static
-../Core/Src/washer_app.cpp:105:6:void beep(uint16_t)	16	static
-../Core/Src/washer_app.cpp:109:9:int16_t adcRead(uint8_t)	24	static
-../Core/Src/washer_app.cpp:125:6:void printField(int32_t)	16	static
-../Core/Src/washer_app.cpp:126:6:void printX(float, float)	16	static
-../Core/Src/washer_app.cpp:129:6:void printP(const char*)	16	static
-../Core/Src/washer_app.cpp:130:6:void printT(const char* const*, uint8_t)	16	static
-../Core/Src/washer_app.cpp:131:6:void print1(float)	24	static
-../Core/Src/washer_app.cpp:132:6:void vtSummary()	16	static
-../Core/Src/washer_app.cpp:142:6:void vtReport()	16	static
-../Core/Src/washer_app.cpp:161:6:void report()	16	static
-../Core/Src/washer_app.cpp:183:6:void printEvent(const wd::Event&)	16	static
-../Core/Src/washer_app.cpp:215:6:void flushEvents()	16	static
-../Core/Src/washer_app.cpp:226:6:void diag()	16	static
-../Core/Src/washer_app.cpp:238:9:uint8_t methodId(const char*)	24	static
-../Core/Src/washer_app.cpp:247:6:void runCommand(uint8_t, const char*)	24	static
-../Core/Src/washer_app.cpp:321:9:uint8_t decodeButton(int16_t)	16	static
-../Core/Src/washer_app.cpp:331:6:void onButton(uint8_t)	24	static
-../Core/Src/washer_app.cpp:342:6:void scanDoor()	16	static
-../Core/Src/washer_app.cpp:351:6:void scanButtons()	16	static
-../Core/Src/washer_app.cpp:361:6:void readSerial()	16	static
-../Core/Src/washer_app.cpp:375:6:void updateOutputs(uint32_t)	24	static
-../Core/Src/washer_app.cpp:389:6:void lcdShow(const Line&, const Line&)	64	static
-../Core/Src/washer_app.cpp:396:9:uint8_t hardwareWarning()	8	static
-../Core/Src/washer_app.cpp:402:6:void updateLcd()	72	static
-../Core/Src/washer_app.cpp:433:6:void readSensors()	24	static
-../Core/Src/washer_app.cpp:444:6:void selfTest()	136	static
-../Core/Src/washer_app.cpp:464:6:void setup()	24	static
-../Core/Src/washer_app.cpp:483:6:void loop()	16	static
-../Core/Inc/Arduino.h:53:30:void SerialPort::println(T) [with T = const char*]	16	static
-../Core/Inc/Arduino.h:53:30:void SerialPort::println(T) [with T = long int]	16	static
-../Core/Inc/Arduino.h:53:30:void SerialPort::println(T) [with T = short int]	16	static
-../Core/Inc/Arduino.h:53:30:void SerialPort::println(T) [with T = unsigned char]	16	static
-../Core/Src/washer_app.cpp:496:1:void __static_initialization_and_destruction_0()	24	static
-../Core/Src/washer_app.cpp:496:1:cpp)	8	static
+washer_app.cpp:54:10:uint32_t bridgeClock()	8	static
+washer_core.h:399:9:float wd::WasherDryer::washTemp(uint8_t) const	16	static
+Arduino.h:43:8:void SerialPort::print(const char*)	16	static
+Arduino.h:52:8:void SerialPort::println()	8	static
+washer_core.h:132:17:uint16_t wd::planMinutes(uint8_t)	56	static
+washer_core.h:137:13:bool wd::needsDetergent(uint8_t)	0	static
+washer_core.h:141:13:bool wd::isActive(uint8_t)	0	static
+washer_core.h:142:13:bool wd::isIdle(uint8_t)	0	static
+washer_core.h:359:9:float wd::WasherDryer::remainingS() const	40	static
+washer_core.h:376:11:uint8_t wd::WasherDryer::shownProgram() const	16	static
+washer_core.h:388:9:float wd::WasherDryer::dryBase(uint8_t) const	16	static
+washer_core.h:395:9:float wd::WasherDryer::dryTemp(uint8_t) const	16	static
+washer_core.h:406:11:uint8_t wd::WasherDryer::alarmBits() const	16	static
+washer_core.h:459:8:void wd::WasherDryer::event(uint8_t, int16_t, int16_t)	32	static
+washer_core.h:207:11:uint8_t wd::WasherDryer::setDryTemp(float, float)	24	static
+washer_core.h:281:11:uint8_t wd::WasherDryer::cancelTimer()	8	static
+washer_core.h:466:8:void wd::WasherDryer::resetCycle()	8	static
+washer_core.h:477:11:uint8_t wd::WasherDryer::checkCanStart(uint8_t) const	8	static
+washer_core.h:507:8:void wd::WasherDryer::enterStep(uint8_t)	24	static
+washer_core.h:224:11:uint8_t wd::WasherDryer::start(uint8_t)	80	static
+washer_core.h:518:8:void wd::WasherDryer::finish()	8	static
+washer_core.h:499:8:void wd::WasherDryer::startRecovery()	8	static
+washer_core.h:516:8:void wd::WasherDryer::nextStep()	8	static
+washer_core.h:524:8:void wd::WasherDryer::fault(uint8_t)	8	static
+washer_core.h:542:8:void wd::WasherDryer::step(float)	48	static
+washer_app.cpp:89:9:Line& Line::P(const char*)	0	static
+washer_app.cpp:90:9:Line& Line::T(const char* const*, uint8_t)	8	static
+washer_app.cpp:91:9:Line& Line::C(char)	0	static
+washer_app.cpp:92:9:Line& Line::U(uint16_t, uint8_t, char)	32	static
+washer_app.cpp:99:9:Line& Line::Fill(uint8_t)	16	static
+washer_app.cpp:114:6:void beep(uint16_t)	8	static
+washer_app.cpp:118:9:int16_t adcRead(uint8_t)	8	static
+washer_app.cpp:134:6:void printField(int32_t)	8	static
+washer_app.cpp:135:6:void printX(float, float)	8	static
+washer_app.cpp:138:6:void printP(const char*)	8	static
+washer_app.cpp:139:6:void printT(const char* const*, uint8_t)	0	static
+washer_app.cpp:140:6:void print1(float)	24	static
+washer_app.cpp:141:6:void vtSummary()	16	static
+washer_app.cpp:151:6:void vtReport()	24	static
+washer_app.cpp:202:6:void report()	32	static
+washer_app.cpp:225:6:void printEvent(const wd::Event&)	8	static
+washer_app.cpp:257:6:void flushEvents()	24	static
+washer_app.cpp:280:9:uint8_t methodId(const char*)	24	static
+washer_app.cpp:296:7:float parseDecimal(const char*)	24	static
+washer_app.cpp:404:9:uint8_t decodeButton(int16_t)	0	static
+washer_app.cpp:495:6:void updateOutputs(uint32_t)	16	static
+washer_app.cpp:509:6:void lcdShow(const Line&, const Line&)	64	static
+washer_app.cpp:516:9:uint8_t hardwareWarning()	8	static
+washer_app.cpp:522:6:void updateLcd()	72	static
+washer_app.cpp:553:6:void readSensors()	16	static
+Arduino.h:53:30:void SerialPort::println(T) [with T = const char*]	8	static
+washer_app.cpp:268:6:void diag()	16	static
+washer_app.cpp:563:6:void selfTest()	96	static
+washer_app.cpp:583:6:void setup()	24	static
+washer_app.cpp:315:6:void runCommand(uint8_t, const char*)	32	static
+washer_app.cpp:414:6:void onButton(uint8_t)	16	static
+washer_app.cpp:443:6:void scanButtons()	24	static
+washer_app.cpp:425:6:void scanDoor()	8	static
+washer_app.cpp:479:6:void readSerial()	24	static
+washer_app.cpp:604:6:void loop()	40	static
+washer_app.cpp:617:1:cpp)	8	static

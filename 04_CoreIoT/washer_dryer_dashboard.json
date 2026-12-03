@@ -1,0 +1,4457 @@
+{
+  "title": "Máy giặt sấy thông minh",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "description": "Giám sát và điều khiển máy giặt sấy mô phỏng (BTL Hệ thống nhúng)",
+    "widgets": {
+      "f1ca2a2e-c943-4f3f-9634-dc7b5af8baeb": {
+        "typeFullFqn": "system.cards.html_value_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "html_value_card",
+        "type": "latest",
+        "sizeX": 7,
+        "sizeY": 4,
+        "row": 0,
+        "col": 0,
+        "id": "f1ca2a2e-c943-4f3f-9634-dc7b5af8baeb",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "led_mode",
+                  "type": "timeseries",
+                  "label": "led_mode",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.3904874186151869
+                },
+                {
+                  "name": "state_vi",
+                  "type": "timeseries",
+                  "label": "state_vi",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.9658626726887714
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "cardCss": ".card{width:100%;height:100%;box-sizing:border-box;padding:10px 14px;font-family:Roboto,sans-serif;\ndisplay:flex;flex-direction:column;justify-content:center;gap:6px;color:#263238}\n.card .t{font-size:13px;color:#78909c;text-transform:uppercase;letter-spacing:.5px}\n.row{display:flex;align-items:center;gap:16px}\n.led{width:46px;height:46px;border-radius:50%;flex:none;border:3px solid #cfd8dc}\n.led-green_steady,.led-green_blink{background:radial-gradient(circle at 35% 35%,#b9f6ca,#00c853 60%,#1b5e20);box-shadow:0 0 18px #00e676}\n.led-red_blink{background:radial-gradient(circle at 35% 35%,#ffcdd2,#ff1744 60%,#b71c1c);box-shadow:0 0 20px #ff1744}\n.led-green_blink{animation:blink 1s steps(2,start) infinite}\n.led-red_blink{animation:blink .5s steps(2,start) infinite}\n@keyframes blink{to{opacity:.15;box-shadow:none}}\n.st{font-size:22px;font-weight:500}\n.hint{font-size:13px;color:#78909c}\n.hint-green_steady:after{content:'Xanh sáng đứng: sẵn sàng / dừng / reset'}\n.hint-green_blink:after{content:'Xanh nhấp nháy: máy đang chạy'}\n.hint-red_blink:after{content:'Đỏ nhấp nháy: có lỗi - kiểm tra cảnh báo';color:#d50000}\n",
+            "cardHtml": "<div class='card'><div class='t'>Đèn trạng thái</div>\n<div class='row'><div class='led led-${led_mode}'></div><div><div class='st'>${state_vi}</div>\n<div class='hint hint-${led_mode}'></div></div></div></div>"
+          },
+          "title": "Đèn trạng thái",
+          "dropShadow": false,
+          "enableFullscreen": true,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "53d1d85b-442b-42a1-a6c9-a6196d5ef0ea": {
+        "typeFullFqn": "system.cards.html_value_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "html_value_card",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 4,
+        "row": 0,
+        "col": 7,
+        "id": "53d1d85b-442b-42a1-a6c9-a6196d5ef0ea",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "rtc_time",
+                  "type": "timeseries",
+                  "label": "rtc_time",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.3231097235675868
+                },
+                {
+                  "name": "rtc_date",
+                  "type": "timeseries",
+                  "label": "rtc_date",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.8288229033717303
+                },
+                {
+                  "name": "timer_text",
+                  "type": "timeseries",
+                  "label": "timer_text",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.33080695725691434
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "cardCss": ".card{width:100%;height:100%;box-sizing:border-box;padding:10px 14px;font-family:Roboto,sans-serif;\ndisplay:flex;flex-direction:column;justify-content:center;gap:6px;color:#263238}\n.card .t{font-size:13px;color:#78909c;text-transform:uppercase;letter-spacing:.5px}\n.clk{font-size:40px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:2px;color:#0d47a1}\n.sub{font-size:14px;color:#546e7a}",
+            "cardHtml": "<div class='card'><div class='t'>Đồng hồ thời gian thực</div>\n<div class='clk'>${rtc_time}</div><div class='sub'>${rtc_date} &nbsp;·&nbsp; ⏰ ${timer_text}</div></div>"
+          },
+          "title": "Đồng hồ",
+          "dropShadow": false,
+          "enableFullscreen": true,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "d2810f41-88b8-4161-a444-1fd6f29d9465": {
+        "typeFullFqn": "system.cards.html_value_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "html_value_card",
+        "type": "latest",
+        "sizeX": 9,
+        "sizeY": 4,
+        "row": 0,
+        "col": 15,
+        "id": "d2810f41-88b8-4161-a444-1fd6f29d9465",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "intensity",
+                  "type": "timeseries",
+                  "label": "intensity",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.861256442430845
+                },
+                {
+                  "name": "intensity_vi",
+                  "type": "timeseries",
+                  "label": "intensity_vi",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.39686434085393274
+                },
+                {
+                  "name": "motor_load",
+                  "type": "timeseries",
+                  "label": "motor_load",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.9879767645528144
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "cardCss": ".card{width:100%;height:100%;box-sizing:border-box;padding:10px 14px;font-family:Roboto,sans-serif;\ndisplay:flex;flex-direction:column;justify-content:center;gap:6px;color:#263238}\n.card .t{font-size:13px;color:#78909c;text-transform:uppercase;letter-spacing:.5px}\n.lv{display:flex;align-items:flex-end;gap:6px;height:34px}\n.lv i{width:22px;background:#e0e0e0;border-radius:3px}\n.lv .b1{height:12px}.lv .b2{height:22px}.lv .b3{height:34px}\n.lv-1 .b1,.lv-2 .b1,.lv-2 .b2,.lv-3 i{background:#43a047}\n.lv-3 i{background:#e65100}\n.bar{height:10px;background:#eceff1;border-radius:5px;overflow:hidden}\n.fill{height:100%;background:linear-gradient(90deg,#29b6f6,#ab47bc,#ff7043);transition:width .5s}",
+            "cardHtml": "<div class='card'><div class='t'>Cường độ giặt: <b>${intensity_vi}</b></div>\n<div class='lv lv-${intensity:0}'><i class='b1'></i><i class='b2'></i><i class='b3'></i></div>\n<div class='t'>Động cơ đang chạy ${motor_load:0}% công suất quay</div>\n<div class='bar'><div class='fill' style='width:${motor_load:0}%'></div></div></div>"
+          },
+          "title": "Cường độ",
+          "dropShadow": false,
+          "enableFullscreen": true,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "5c52286b-5b11-4dd0-9ed9-db24bec736b8": {
+        "typeFullFqn": "system.cards.html_value_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "html_value_card",
+        "type": "latest",
+        "sizeX": 24,
+        "sizeY": 3,
+        "row": 4,
+        "col": 0,
+        "id": "5c52286b-5b11-4dd0-9ed9-db24bec736b8",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "phase_code",
+                  "type": "timeseries",
+                  "label": "phase_code",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.5447731758002771
+                },
+                {
+                  "name": "state_code",
+                  "type": "timeseries",
+                  "label": "state_code",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.6293800887384057
+                },
+                {
+                  "name": "state_vi",
+                  "type": "timeseries",
+                  "label": "state_vi",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.10548812398286267
+                },
+                {
+                  "name": "program",
+                  "type": "timeseries",
+                  "label": "program",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.5315274564651632
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "cardCss": ".card{width:100%;height:100%;box-sizing:border-box;padding:10px 14px;font-family:Roboto,sans-serif;\ndisplay:flex;flex-direction:column;justify-content:center;gap:6px;color:#263238}\n.card .t{font-size:13px;color:#78909c;text-transform:uppercase;letter-spacing:.5px}\n.steps{display:flex;gap:4px}\n.s{flex:1;text-align:center;padding:10px 2px;border-radius:6px;background:#eceff1;color:#90a4ae;font-size:14px;font-weight:500}\n.go{animation:pulse 1.2s ease-in-out infinite}\n@keyframes pulse{50%{filter:brightness(1.35)}}\n.ph-1 .s1{background:#1e88e5;color:#fff}\n.ph-1.st-1 .s1{animation:pulse 1.2s ease-in-out infinite}\n.ph-1.st-10 .s1{background:#e53935}\n.ph-1.st-9 .s1{background:#fb8c00}\n.ph-2 .s2{background:#1e88e5;color:#fff}\n.ph-2.st-2 .s2{animation:pulse 1.2s ease-in-out infinite}\n.ph-2.st-10 .s2{background:#e53935}\n.ph-2.st-9 .s2{background:#fb8c00}\n.ph-3 .s3{background:#1e88e5;color:#fff}\n.ph-3.st-3 .s3{animation:pulse 1.2s ease-in-out infinite}\n.ph-3.st-10 .s3{background:#e53935}\n.ph-3.st-9 .s3{background:#fb8c00}\n.ph-4 .s4{background:#1e88e5;color:#fff}\n.ph-4.st-4 .s4{animation:pulse 1.2s ease-in-out infinite}\n.ph-4.st-10 .s4{background:#e53935}\n.ph-4.st-9 .s4{background:#fb8c00}\n.ph-5 .s5{background:#1e88e5;color:#fff}\n.ph-5.st-5 .s5{animation:pulse 1.2s ease-in-out infinite}\n.ph-5.st-10 .s5{background:#e53935}\n.ph-5.st-9 .s5{background:#fb8c00}\n.ph-6 .s6{background:#1e88e5;color:#fff}\n.ph-6.st-6 .s6{animation:pulse 1.2s ease-in-out infinite}\n.ph-6.st-10 .s6{background:#e53935}\n.ph-6.st-9 .s6{background:#fb8c00}\n.ph-7 .s7{background:#1e88e5;color:#fff}\n.ph-7.st-7 .s7{animation:pulse 1.2s ease-in-out infinite}\n.ph-7.st-10 .s7{background:#e53935}\n.ph-7.st-9 .s7{background:#fb8c00}\n.ph-8 .s8{background:#1e88e5;color:#fff}\n.ph-8.st-8 .s8{animation:pulse 1.2s ease-in-out infinite}\n.ph-8.st-10 .s8{background:#e53935}\n.ph-8.st-9 .s8{background:#fb8c00}\n.ph-8 .s8{background:#43a047}\n.lab{font-size:13px;color:#546e7a}\n",
+            "cardHtml": "<div class='card'><div class='t'>Giai đoạn chương trình: ${program} — ${state_vi}</div><div class='steps ph-${phase_code:0} st-${state_code:0}'><div class='s s1'>Cấp nước</div><div class='s s2'>Giặt</div><div class='s s3'>Xả</div><div class='s s4'>Giũ</div><div class='s s5'>Vắt khô</div><div class='s s6'>Sấy</div><div class='s s7'>Làm nguội</div><div class='s s8'>Hoàn tất</div></div><div class='lab'>Xanh dương: giai đoạn hiện tại · Cam: tạm dừng · Đỏ: lỗi</div></div>"
+          },
+          "title": "Giai đoạn",
+          "dropShadow": false,
+          "enableFullscreen": true,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "0ef37cb9-7595-47d5-8f10-71e95f24c203": {
+        "typeFullFqn": "system.cards.html_value_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "html_value_card",
+        "type": "latest",
+        "sizeX": 24,
+        "sizeY": 4,
+        "row": 7,
+        "col": 0,
+        "id": "0ef37cb9-7595-47d5-8f10-71e95f24c203",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "plan_program",
+                  "type": "timeseries",
+                  "label": "plan_program",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.018702311375058844
+                },
+                {
+                  "name": "plan_total_min",
+                  "type": "timeseries",
+                  "label": "plan_total_min",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.7436283584808263
+                },
+                {
+                  "name": "plan_html",
+                  "type": "timeseries",
+                  "label": "plan_html",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.6689308729775134
+                },
+                {
+                  "name": "detergent_vi",
+                  "type": "timeseries",
+                  "label": "detergent_vi",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.7896249703832317
+                },
+                {
+                  "name": "detergent_ok",
+                  "type": "timeseries",
+                  "label": "detergent_ok",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.07253106863353553
+                },
+                {
+                  "name": "plan_dry_temp_vi",
+                  "type": "timeseries",
+                  "label": "plan_dry_temp_vi",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.6641150094243262
+                },
+                {
+                  "name": "plan_wash_temp_vi",
+                  "type": "timeseries",
+                  "label": "plan_wash_temp_vi",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.8344857425717546
+                },
+                {
+                  "name": "plan_dry_temp_src",
+                  "type": "timeseries",
+                  "label": "plan_dry_temp_src",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.15057147709697505
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "cardCss": ".card{width:100%;height:100%;box-sizing:border-box;padding:10px 14px;font-family:Roboto,sans-serif;\ndisplay:flex;flex-direction:column;justify-content:center;gap:6px;color:#263238}\n.card .t{font-size:13px;color:#78909c;text-transform:uppercase;letter-spacing:.5px}\n.top{display:flex;align-items:center;gap:24px}\n.nm{font-size:22px;font-weight:500;color:#00695c}\n.tot{font-size:16px;color:#546e7a}.tot span{font-size:34px;font-weight:300;color:#0d47a1}\n.tp em{display:block;font-style:normal;font-size:11px;color:#90a4ae}\n.tp{display:flex;flex-direction:column;padding:4px 14px;border-radius:10px;font-size:22px;font-weight:500}\n.tp small{font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.5px;opacity:.8}\n.tp.dry{background:#fbe9e7;color:#d84315}.tp.wash{background:#e1f5fe;color:#0277bd}\n.det{margin-left:auto;padding:8px 14px;border-radius:20px;font-weight:500;font-size:15px}\n.det-true{background:#e8f5e9;color:#2e7d32}\n.det-false{background:#fff3e0;color:#e65100;animation:warn 1s ease-in-out infinite}\n@keyframes warn{50%{background:#ffccbc}}\n.chips{display:flex;flex-wrap:wrap;gap:6px}\n.c{padding:5px 10px;border-radius:14px;font-size:13px;background:#eceff1;color:#78909c}\n.c.done{background:#c8e6c9;color:#2e7d32}\n.c.done:before{content:'✓ '}\n.c.cur{background:#1e88e5;color:#fff;font-weight:500;animation:pulse 1.2s ease-in-out infinite}\n@keyframes pulse{50%{filter:brightness(1.3)}}",
+            "cardHtml": "<div class='card'><div class='top'><div><div class='t'>Chế độ đang chọn / đang chạy</div>\n<div class='nm'>${plan_program}</div></div>\n<div class='tot'><span>${plan_total_min:0}</span> phút</div>\n<div class='tp dry'><small>Nhiệt độ sấy</small>🔥 ${plan_dry_temp_vi}<em>${plan_dry_temp_src}</em></div>\n<div class='tp wash'><small>Nhiệt độ giặt</small>💧 ${plan_wash_temp_vi}</div>\n<div class='det det-${detergent_ok}'>🧴 ${detergent_vi}</div></div>\n<div class='chips'>${plan_html}</div></div>"
+          },
+          "title": "Chế độ",
+          "dropShadow": false,
+          "enableFullscreen": true,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "5f96b948-dfd6-4251-a798-72f486dadfc9": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 3,
+        "row": 11,
+        "col": 0,
+        "id": "5f96b948-dfd6-4251-a798-72f486dadfc9",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "program",
+                  "type": "timeseries",
+                  "label": "Chương trình",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.9714889304555994,
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#00838f",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Chương trình",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "b55d2853-9d2a-492e-b800-00df45969952": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 3,
+        "row": 11,
+        "col": 6,
+        "id": "b55d2853-9d2a-492e-b800-00df45969952",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "progress",
+                  "type": "timeseries",
+                  "label": "Tiến độ",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.5666098090348103,
+                  "units": "%",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#2e7d32",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Tiến độ",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "%",
+          "decimals": 0,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "0c3bfacb-2c4f-4db7-9742-9d775ba946e4": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 3,
+        "row": 11,
+        "col": 12,
+        "id": "0c3bfacb-2c4f-4db7-9742-9d775ba946e4",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "remaining_min",
+                  "type": "timeseries",
+                  "label": "Còn lại",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.06824257600873274,
+                  "units": "phút",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#6a1b9a",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Còn lại",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "phút",
+          "decimals": 0,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "7f230270-6e3c-492c-9472-c963fa615a61": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 3,
+        "row": 11,
+        "col": 18,
+        "id": "7f230270-6e3c-492c-9472-c963fa615a61",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "alarm",
+                  "type": "timeseries",
+                  "label": "Cảnh báo",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.06542361410756825,
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#c62828",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Cảnh báo",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "f4d4a541-a297-45aa-9ca6-e53ddc78dd4a": {
+        "typeFullFqn": "system.analogue_gauges.radial_gauge_canvas_gauges",
+        "isSystemType": true,
+        "bundleAlias": "analogue_gauges",
+        "typeAlias": "radial_gauge_canvas_gauges",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 5,
+        "row": 14,
+        "col": 0,
+        "id": "f4d4a541-a297-45aa-9ca6-e53ddc78dd4a",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "water_temp",
+                  "type": "timeseries",
+                  "label": "Nhiệt độ nước",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.01595643043982553,
+                  "units": "°C",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "maxValue": 100,
+            "startAngle": 45,
+            "ticksAngle": 270,
+            "showBorder": true,
+            "defaultColor": "#e65100",
+            "needleCircleSize": 10,
+            "highlights": [
+              {
+                "from": 0,
+                "to": 60,
+                "color": "rgba(76,175,80,.5)"
+              },
+              {
+                "from": 60,
+                "to": 100,
+                "color": "rgba(244,67,54,.5)"
+              }
+            ],
+            "showUnitTitle": true,
+            "colorPlate": "#fff",
+            "colorMajorTicks": "#444",
+            "colorMinorTicks": "#666",
+            "minorTicks": 10,
+            "valueInt": 3,
+            "highlightsWidth": 15,
+            "valueBox": true,
+            "animation": true,
+            "animationDuration": 500,
+            "animationRule": "cycle",
+            "colorNeedleShadowUp": "rgba(2, 255, 255, 0)",
+            "numbersFont": {
+              "family": "Roboto",
+              "size": 18,
+              "style": "normal",
+              "weight": "500",
+              "color": "#616161"
+            },
+            "titleFont": {
+              "family": "Roboto",
+              "size": 24,
+              "style": "normal",
+              "weight": "500",
+              "color": "#888"
+            },
+            "unitsFont": {
+              "family": "Roboto",
+              "size": 22,
+              "style": "normal",
+              "weight": "500",
+              "color": "#616161"
+            },
+            "valueFont": {
+              "family": "Segment7Standard",
+              "size": 36,
+              "style": "normal",
+              "weight": "normal",
+              "shadowColor": "rgba(0, 0, 0, 0.49)",
+              "color": "#444"
+            },
+            "minValue": 0,
+            "colorNeedleShadowDown": "rgba(188,143,143,0.45)",
+            "colorValueBoxRect": "#888",
+            "colorValueBoxRectEnd": "#666",
+            "colorValueBoxBackground": "#babab2",
+            "colorValueBoxShadow": "rgba(0,0,0,1)",
+            "majorTicksCount": 10,
+            "unitTitle": "Nhiệt độ nước"
+          },
+          "title": "Nhiệt độ nước",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "widgetStyle": {},
+          "widgetCss": "",
+          "pageSize": 1024,
+          "decimals": 0,
+          "noDataDisplayMessage": "",
+          "configMode": "basic",
+          "units": "°C"
+        }
+      },
+      "9fb0909e-8a7e-49c0-ab10-ddc6189905d9": {
+        "typeFullFqn": "system.analogue_gauges.radial_gauge_canvas_gauges",
+        "isSystemType": true,
+        "bundleAlias": "analogue_gauges",
+        "typeAlias": "radial_gauge_canvas_gauges",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 5,
+        "row": 14,
+        "col": 6,
+        "id": "9fb0909e-8a7e-49c0-ab10-ddc6189905d9",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "drum_temp",
+                  "type": "timeseries",
+                  "label": "Nhiệt độ buồng sấy",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.20856537386753737,
+                  "units": "°C",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "maxValue": 100,
+            "startAngle": 45,
+            "ticksAngle": 270,
+            "showBorder": true,
+            "defaultColor": "#e65100",
+            "needleCircleSize": 10,
+            "highlights": [
+              {
+                "from": 0,
+                "to": 75,
+                "color": "rgba(76,175,80,.5)"
+              },
+              {
+                "from": 75,
+                "to": 85,
+                "color": "rgba(255,152,0,.6)"
+              },
+              {
+                "from": 85,
+                "to": 100,
+                "color": "rgba(244,67,54,.7)"
+              }
+            ],
+            "showUnitTitle": true,
+            "colorPlate": "#fff",
+            "colorMajorTicks": "#444",
+            "colorMinorTicks": "#666",
+            "minorTicks": 10,
+            "valueInt": 3,
+            "highlightsWidth": 15,
+            "valueBox": true,
+            "animation": true,
+            "animationDuration": 500,
+            "animationRule": "cycle",
+            "colorNeedleShadowUp": "rgba(2, 255, 255, 0)",
+            "numbersFont": {
+              "family": "Roboto",
+              "size": 18,
+              "style": "normal",
+              "weight": "500",
+              "color": "#616161"
+            },
+            "titleFont": {
+              "family": "Roboto",
+              "size": 24,
+              "style": "normal",
+              "weight": "500",
+              "color": "#888"
+            },
+            "unitsFont": {
+              "family": "Roboto",
+              "size": 22,
+              "style": "normal",
+              "weight": "500",
+              "color": "#616161"
+            },
+            "valueFont": {
+              "family": "Segment7Standard",
+              "size": 36,
+              "style": "normal",
+              "weight": "normal",
+              "shadowColor": "rgba(0, 0, 0, 0.49)",
+              "color": "#444"
+            },
+            "minValue": 0,
+            "colorNeedleShadowDown": "rgba(188,143,143,0.45)",
+            "colorValueBoxRect": "#888",
+            "colorValueBoxRectEnd": "#666",
+            "colorValueBoxBackground": "#babab2",
+            "colorValueBoxShadow": "rgba(0,0,0,1)",
+            "majorTicksCount": 10,
+            "unitTitle": "Nhiệt độ buồng sấy"
+          },
+          "title": "Nhiệt độ buồng sấy",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "widgetStyle": {},
+          "widgetCss": "",
+          "pageSize": 1024,
+          "decimals": 0,
+          "noDataDisplayMessage": "",
+          "configMode": "basic",
+          "units": "°C"
+        }
+      },
+      "6b3c5d78-f254-4aec-840f-9a459886e7f9": {
+        "typeFullFqn": "system.analogue_gauges.radial_gauge_canvas_gauges",
+        "isSystemType": true,
+        "bundleAlias": "analogue_gauges",
+        "typeAlias": "radial_gauge_canvas_gauges",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 5,
+        "row": 14,
+        "col": 12,
+        "id": "6b3c5d78-f254-4aec-840f-9a459886e7f9",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "motor_rpm",
+                  "type": "timeseries",
+                  "label": "Tốc độ lồng giặt",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.6739957571325492,
+                  "units": "rpm",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "maxValue": 1400,
+            "startAngle": 45,
+            "ticksAngle": 270,
+            "showBorder": true,
+            "defaultColor": "#e65100",
+            "needleCircleSize": 10,
+            "highlights": [
+              {
+                "from": 1200,
+                "to": 1400,
+                "color": "rgba(255,152,0,.6)"
+              }
+            ],
+            "showUnitTitle": true,
+            "colorPlate": "#fff",
+            "colorMajorTicks": "#444",
+            "colorMinorTicks": "#666",
+            "minorTicks": 10,
+            "valueInt": 3,
+            "highlightsWidth": 15,
+            "valueBox": true,
+            "animation": true,
+            "animationDuration": 500,
+            "animationRule": "cycle",
+            "colorNeedleShadowUp": "rgba(2, 255, 255, 0)",
+            "numbersFont": {
+              "family": "Roboto",
+              "size": 18,
+              "style": "normal",
+              "weight": "500",
+              "color": "#616161"
+            },
+            "titleFont": {
+              "family": "Roboto",
+              "size": 24,
+              "style": "normal",
+              "weight": "500",
+              "color": "#888"
+            },
+            "unitsFont": {
+              "family": "Roboto",
+              "size": 22,
+              "style": "normal",
+              "weight": "500",
+              "color": "#616161"
+            },
+            "valueFont": {
+              "family": "Segment7Standard",
+              "size": 36,
+              "style": "normal",
+              "weight": "normal",
+              "shadowColor": "rgba(0, 0, 0, 0.49)",
+              "color": "#444"
+            },
+            "minValue": 0,
+            "colorNeedleShadowDown": "rgba(188,143,143,0.45)",
+            "colorValueBoxRect": "#888",
+            "colorValueBoxRectEnd": "#666",
+            "colorValueBoxBackground": "#babab2",
+            "colorValueBoxShadow": "rgba(0,0,0,1)",
+            "majorTicksCount": 10,
+            "unitTitle": "Tốc độ lồng giặt"
+          },
+          "title": "Tốc độ lồng giặt",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "widgetStyle": {},
+          "widgetCss": "",
+          "pageSize": 1024,
+          "decimals": 0,
+          "noDataDisplayMessage": "",
+          "configMode": "basic",
+          "units": "rpm"
+        }
+      },
+      "5cb2e5a9-d1da-473c-8db5-c8c2825ccdb0": {
+        "typeFullFqn": "system.analogue_gauges.radial_gauge_canvas_gauges",
+        "isSystemType": true,
+        "bundleAlias": "analogue_gauges",
+        "typeAlias": "radial_gauge_canvas_gauges",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 5,
+        "row": 14,
+        "col": 18,
+        "id": "5cb2e5a9-d1da-473c-8db5-c8c2825ccdb0",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "water_level",
+                  "type": "timeseries",
+                  "label": "Mực nước",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.6123942728318874,
+                  "units": "%",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "maxValue": 100,
+            "startAngle": 45,
+            "ticksAngle": 270,
+            "showBorder": true,
+            "defaultColor": "#e65100",
+            "needleCircleSize": 10,
+            "highlights": [],
+            "showUnitTitle": true,
+            "colorPlate": "#fff",
+            "colorMajorTicks": "#444",
+            "colorMinorTicks": "#666",
+            "minorTicks": 10,
+            "valueInt": 3,
+            "highlightsWidth": 15,
+            "valueBox": true,
+            "animation": true,
+            "animationDuration": 500,
+            "animationRule": "cycle",
+            "colorNeedleShadowUp": "rgba(2, 255, 255, 0)",
+            "numbersFont": {
+              "family": "Roboto",
+              "size": 18,
+              "style": "normal",
+              "weight": "500",
+              "color": "#616161"
+            },
+            "titleFont": {
+              "family": "Roboto",
+              "size": 24,
+              "style": "normal",
+              "weight": "500",
+              "color": "#888"
+            },
+            "unitsFont": {
+              "family": "Roboto",
+              "size": 22,
+              "style": "normal",
+              "weight": "500",
+              "color": "#616161"
+            },
+            "valueFont": {
+              "family": "Segment7Standard",
+              "size": 36,
+              "style": "normal",
+              "weight": "normal",
+              "shadowColor": "rgba(0, 0, 0, 0.49)",
+              "color": "#444"
+            },
+            "minValue": 0,
+            "colorNeedleShadowDown": "rgba(188,143,143,0.45)",
+            "colorValueBoxRect": "#888",
+            "colorValueBoxRectEnd": "#666",
+            "colorValueBoxBackground": "#babab2",
+            "colorValueBoxShadow": "rgba(0,0,0,1)",
+            "majorTicksCount": 10,
+            "unitTitle": "Mực nước"
+          },
+          "title": "Mực nước",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "widgetStyle": {},
+          "widgetCss": "",
+          "pageSize": 1024,
+          "decimals": 0,
+          "noDataDisplayMessage": "",
+          "configMode": "basic",
+          "units": "%"
+        }
+      },
+      "db00c2e1-6b02-4dbd-9dc5-80f7dea4c47e": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 3,
+        "row": 19,
+        "col": 0,
+        "id": "db00c2e1-6b02-4dbd-9dc5-80f7dea4c47e",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "cloth_moisture",
+                  "type": "timeseries",
+                  "label": "Độ ẩm vải",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.004255885048119801,
+                  "units": "%",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#00695c",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Độ ẩm vải",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "%",
+          "decimals": 1,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "4bb0cb4b-c9c2-45db-af62-00d7df555ad8": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 3,
+        "row": 19,
+        "col": 4,
+        "id": "4bb0cb4b-c9c2-45db-af62-00d7df555ad8",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "humidity",
+                  "type": "timeseries",
+                  "label": "Độ ẩm trong lồng",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.7014849434493763,
+                  "units": "%",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#0277bd",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Độ ẩm trong lồng",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "%",
+          "decimals": 1,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "a720e12a-350e-4d82-8e4c-e2168ec00a1c": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 3,
+        "row": 19,
+        "col": 8,
+        "id": "a720e12a-350e-4d82-8e4c-e2168ec00a1c",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "power_w",
+                  "type": "timeseries",
+                  "label": "Công suất",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.4857492625708534,
+                  "units": "W",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ef6c00",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Công suất",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "W",
+          "decimals": 0,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "e4e7a8c4-2803-49da-8145-68c1bca18d6e": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 3,
+        "row": 19,
+        "col": 12,
+        "id": "e4e7a8c4-2803-49da-8145-68c1bca18d6e",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "energy_kwh",
+                  "type": "timeseries",
+                  "label": "Điện năng",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.4137030958352417,
+                  "units": "kWh",
+                  "decimals": 3
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#5d4037",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Điện năng",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "kWh",
+          "decimals": 3,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "3c5f8735-62a9-41a7-8260-0cad6c5d42b2": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 3,
+        "row": 19,
+        "col": 16,
+        "id": "3c5f8735-62a9-41a7-8260-0cad6c5d42b2",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "water_used_l",
+                  "type": "timeseries",
+                  "label": "Nước đã dùng",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.4909752568227055,
+                  "units": "L",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#283593",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Nước đã dùng",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "L",
+          "decimals": 1,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "c8d89ae2-4552-4eda-8cdd-f0789ff62ce4": {
+        "typeFullFqn": "system.cards.simple_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "simple_card",
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 3,
+        "row": 19,
+        "col": 20,
+        "id": "c8d89ae2-4552-4eda-8cdd-f0789ff62ce4",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "vibration",
+                  "type": "timeseries",
+                  "label": "Độ rung",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.32744437024366857,
+                  "units": "mm/s",
+                  "decimals": 2
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#455a64",
+          "color": "rgba(255,255,255,0.92)",
+          "padding": "16px",
+          "settings": {
+            "labelPosition": "top"
+          },
+          "title": "Độ rung",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "mm/s",
+          "decimals": 2,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic"
+        }
+      },
+      "7047b653-5708-453c-b329-13ef729b2a96": {
+        "typeFullFqn": "system.cards.html_value_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "html_value_card",
+        "type": "latest",
+        "sizeX": 10,
+        "sizeY": 4,
+        "row": 22,
+        "col": 0,
+        "id": "7047b653-5708-453c-b329-13ef729b2a96",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "last_cmd_vi",
+                  "type": "timeseries",
+                  "label": "last_cmd_vi",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.8713424193126018
+                },
+                {
+                  "name": "last_cmd_result",
+                  "type": "timeseries",
+                  "label": "last_cmd_result",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.683560079814641
+                },
+                {
+                  "name": "last_cmd_ok",
+                  "type": "timeseries",
+                  "label": "last_cmd_ok",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.9077509348419891
+                },
+                {
+                  "name": "last_cmd_time",
+                  "type": "timeseries",
+                  "label": "last_cmd_time",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.6113634866083119
+                },
+                {
+                  "name": "cmd_count",
+                  "type": "timeseries",
+                  "label": "cmd_count",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.8468480371744016
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "cardCss": ".card{width:100%;height:100%;box-sizing:border-box;padding:10px 14px;font-family:Roboto,sans-serif;\ndisplay:flex;flex-direction:column;justify-content:center;gap:6px;color:#263238}\n.card .t{font-size:13px;color:#78909c;text-transform:uppercase;letter-spacing:.5px}\n.card{border-left:6px solid #90a4ae;transition:background .3s}\n.r-true{border-left-color:#43a047;background:#f1f8e9}.r-false{border-left-color:#e53935;background:#ffebee}\n.cmd{font-size:22px;font-weight:500}\n.res span{display:none;font-size:15px;font-weight:500}\n.r-true .ok{display:inline;color:#2e7d32}.r-false .no{display:inline;color:#c62828}",
+            "cardHtml": "<div class='card r-${last_cmd_ok}'><div class='t'>🔔 Lệnh vừa bấm · lúc ${last_cmd_time} · tổng ${cmd_count:0} lệnh</div>\n<div class='cmd'>${last_cmd_vi}</div><div class='res'><span class='ok'>✔ Thành công</span><span class='no'>✘ Bị từ chối: ${last_cmd_result}</span></div></div>"
+          },
+          "title": "Thông báo lệnh",
+          "dropShadow": false,
+          "enableFullscreen": true,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "34e0671b-0187-4807-9a59-617ef4aeaf50": {
+        "typeFullFqn": "system.cards.html_value_card",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "html_value_card",
+        "type": "latest",
+        "sizeX": 14,
+        "sizeY": 4,
+        "row": 22,
+        "col": 10,
+        "id": "34e0671b-0187-4807-9a59-617ef4aeaf50",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "door_open",
+                  "type": "timeseries",
+                  "label": "door_open",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.4555811139875334
+                },
+                {
+                  "name": "door_locked",
+                  "type": "timeseries",
+                  "label": "door_locked",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.4370108836761336
+                },
+                {
+                  "name": "inlet_valve",
+                  "type": "timeseries",
+                  "label": "inlet_valve",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.2101508180000995
+                },
+                {
+                  "name": "pump",
+                  "type": "timeseries",
+                  "label": "pump",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.349987098135102
+                },
+                {
+                  "name": "heater",
+                  "type": "timeseries",
+                  "label": "heater",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.7449636979493113
+                },
+                {
+                  "name": "fan",
+                  "type": "timeseries",
+                  "label": "fan",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.13754891418796888
+                },
+                {
+                  "name": "detergent_ok",
+                  "type": "timeseries",
+                  "label": "detergent_ok",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.40334276338166075
+                },
+                {
+                  "name": "water_level",
+                  "type": "timeseries",
+                  "label": "water_level",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.10763559531346989
+                },
+                {
+                  "name": "water_temp",
+                  "type": "timeseries",
+                  "label": "water_temp",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.8302370187671293
+                },
+                {
+                  "name": "drum_temp",
+                  "type": "timeseries",
+                  "label": "drum_temp",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.8127822981635324
+                },
+                {
+                  "name": "motor_rpm",
+                  "type": "timeseries",
+                  "label": "motor_rpm",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.14628110070123068
+                },
+                {
+                  "name": "power_w",
+                  "type": "timeseries",
+                  "label": "power_w",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.5371251238166382
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "cardCss": ".card{width:100%;height:100%;box-sizing:border-box;padding:10px 14px;font-family:Roboto,sans-serif;\ndisplay:flex;flex-direction:column;justify-content:center;gap:6px;color:#263238}\n.card .t{font-size:13px;color:#78909c;text-transform:uppercase;letter-spacing:.5px}\n.g{display:flex;flex-wrap:wrap;gap:6px 14px}\n.i{display:flex;align-items:center;gap:6px;font-size:14px;color:#546e7a}\n.i b{width:14px;height:14px;border-radius:50%;background:#cfd8dc;display:inline-block}\n.v-true b{background:#00c853;box-shadow:0 0 8px #00e676}.v-true{color:#1b5e20;font-weight:500}\n.nums{font-size:14px;color:#455a64}.nums b{color:#0d47a1}",
+            "cardHtml": "<div class='card'><div class='t'>Cảm biến & cơ cấu chấp hành (cập nhật ngay khi bấm nút)</div><div class='g'><div class='i v-${door_open}'><b></b>Cửa mở</div><div class='i v-${door_locked}'><b></b>Khóa cửa</div><div class='i v-${inlet_valve}'><b></b>Van cấp nước</div><div class='i v-${pump}'><b></b>Bơm xả</div><div class='i v-${heater}'><b></b>Điện trở nhiệt</div><div class='i v-${fan}'><b></b>Quạt sấy</div><div class='i v-${detergent_ok}'><b></b>Xà phòng</div></div><div class='nums'>💧 Mực nước <b>${water_level:0}%</b> · 🌡 Nước <b>${water_temp:1}°C</b> · 🔥 Buồng <b>${drum_temp:1}°C</b> · ⚙ Lồng <b>${motor_rpm:0} rpm</b> · ⚡ <b>${power_w:0} W</b></div></div>"
+          },
+          "title": "Cảm biến",
+          "dropShadow": false,
+          "enableFullscreen": true,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "137e54eb-ebc4-4751-b52b-c895cc4bfd7e": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 26,
+        "col": 0,
+        "id": "137e54eb-ebc4-4751-b52b-c895cc4bfd7e",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e3f2fd",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Giặt sấy nhanh 15'",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "selectProgram",
+            "methodParams": "{\"program\": \"quick15\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Giặt sấy nhanh 15'",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "a73973ad-f5f5-4375-a2ef-e599b381a712": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 26,
+        "col": 4,
+        "id": "a73973ad-f5f5-4375-a2ef-e599b381a712",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e3f2fd",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Giặt sấy thường 45'",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "selectProgram",
+            "methodParams": "{\"program\": \"normal45\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Giặt sấy thường 45'",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "9d10059c-25ab-4d08-8e37-761fba7caced": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 26,
+        "col": 8,
+        "id": "9d10059c-25ab-4d08-8e37-761fba7caced",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e3f2fd",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Giặt sấy kỹ 90'",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "selectProgram",
+            "methodParams": "{\"program\": \"full90\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Giặt sấy kỹ 90'",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "b3f6cfb4-5cab-4791-b509-5c49632e95c4": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 26,
+        "col": 12,
+        "id": "b3f6cfb4-5cab-4791-b509-5c49632e95c4",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e3f2fd",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Chăn mền 120'",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "selectProgram",
+            "methodParams": "{\"program\": \"blanket120\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Chăn mền 120'",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "ad1a65ce-e460-42e6-a6e2-8bf9a4c6f59a": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 26,
+        "col": 16,
+        "id": "ad1a65ce-e460-42e6-a6e2-8bf9a4c6f59a",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e3f2fd",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Chỉ giặt 30'",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "selectProgram",
+            "methodParams": "{\"program\": \"wash30\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Chỉ giặt 30'",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "bd45dc94-0b2b-4ecd-bc7c-62e86db6889a": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 26,
+        "col": 20,
+        "id": "bd45dc94-0b2b-4ecd-bc7c-62e86db6889a",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e3f2fd",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Chỉ sấy 40'",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "selectProgram",
+            "methodParams": "{\"program\": \"dry40\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Chỉ sấy 40'",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "73fb3817-9265-4b23-964f-9b99a6aec84c": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 28,
+        "col": 0,
+        "id": "73fb3817-9265-4b23-964f-9b99a6aec84c",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#fff3e0",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "🧴 Đã đổ xà phòng",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "addDetergent",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "🧴 Đã đổ xà phòng",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "fa275adf-e89f-43c7-9e0f-e5f7e74245b4": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 28,
+        "col": 4,
+        "id": "fa275adf-e89f-43c7-9e0f-e5f7e74245b4",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#bbdefb",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "▶ BẮT ĐẦU",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": true
+            },
+            "methodName": "start",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "▶ BẮT ĐẦU",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "769af2ae-76ba-498a-ae90-581d67304db4": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 28,
+        "col": 8,
+        "id": "769af2ae-76ba-498a-ae90-581d67304db4",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Tạm dừng",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "pause",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Tạm dừng",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "bc13f56d-132c-48d9-a54b-08f29b387a86": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 28,
+        "col": 12,
+        "id": "bc13f56d-132c-48d9-a54b-08f29b387a86",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Tiếp tục",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "resume",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Tiếp tục",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "9b2f5f09-a100-43db-8263-2a8c1922ff87": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 28,
+        "col": 16,
+        "id": "9b2f5f09-a100-43db-8263-2a8c1922ff87",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Dừng",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "stop",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Dừng",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "4c7cf329-2370-4c48-93e8-d07b98112128": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 28,
+        "col": 20,
+        "id": "4c7cf329-2370-4c48-93e8-d07b98112128",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#c8e6c9",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "RESET",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "reset",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "RESET",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "3a238bba-039e-43bc-a85f-b18a2b082963": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 30,
+        "col": 0,
+        "id": "3a238bba-039e-43bc-a85f-b18a2b082963",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Mở cửa",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "openDoor",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Mở cửa",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "81fd925d-4896-427c-88d8-aaf18217658e": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 30,
+        "col": 4,
+        "id": "81fd925d-4896-427c-88d8-aaf18217658e",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Đóng cửa",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "closeDoor",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Đóng cửa",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "5174f605-56f3-40a5-a77f-0ac1e65512fb": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 30,
+        "col": 8,
+        "id": "5174f605-56f3-40a5-a77f-0ac1e65512fb",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Xóa lỗi",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "clearFault",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Xóa lỗi",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "a686f3a8-823f-41ea-aea5-2951d8701657": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 30,
+        "col": 12,
+        "id": "a686f3a8-823f-41ea-aea5-2951d8701657",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Hẹn 30 phút",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setTimer",
+            "methodParams": "{\"minutes\": 30}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Hẹn 30 phút",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "a619bfa1-151d-4ee4-8870-4d3221c92f38": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 30,
+        "col": 16,
+        "id": "a619bfa1-151d-4ee4-8870-4d3221c92f38",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Hẹn 60 phút",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setTimer",
+            "methodParams": "{\"minutes\": 60}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Hẹn 60 phút",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "ffb57bfd-9a57-4593-89bd-53796773d67f": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 30,
+        "col": 20,
+        "id": "ffb57bfd-9a57-4593-89bd-53796773d67f",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Hủy hẹn giờ",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "cancelTimer",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Hủy hẹn giờ",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "050a5957-59a2-4e81-a4b9-344e0090e558": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 32,
+        "col": 0,
+        "id": "050a5957-59a2-4e81-a4b9-344e0090e558",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Cường độ: Nhẹ",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setIntensity",
+            "methodParams": "{\"level\": 1}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Cường độ: Nhẹ",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "c0cb637c-7eb6-491a-9539-451434808cf8": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 32,
+        "col": 4,
+        "id": "c0cb637c-7eb6-491a-9539-451434808cf8",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Cường độ: Vừa",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setIntensity",
+            "methodParams": "{\"level\": 2}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Cường độ: Vừa",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "181a164c-85ae-4ccd-8485-26dae5b129df": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 32,
+        "col": 8,
+        "id": "181a164c-85ae-4ccd-8485-26dae5b129df",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Cường độ: Mạnh",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setIntensity",
+            "methodParams": "{\"level\": 3}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Cường độ: Mạnh",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "6bf40ffd-5636-4a4e-8c13-71f414d47d52": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 32,
+        "col": 12,
+        "id": "6bf40ffd-5636-4a4e-8c13-71f414d47d52",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Hẹn 120 phút",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setTimer",
+            "methodParams": "{\"minutes\": 120}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Hẹn 120 phút",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "43aadab1-f070-4548-9eb9-dc71d5d2e60e": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 32,
+        "col": 16,
+        "id": "43aadab1-f070-4548-9eb9-dc71d5d2e60e",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Hẹn 8 tiếng",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setTimer",
+            "methodParams": "{\"minutes\": 480}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Hẹn 8 tiếng",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "c0b70ad9-7b80-43c4-8a70-738ea6b2cf09": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 32,
+        "col": 20,
+        "id": "c0b70ad9-7b80-43c4-8a70-738ea6b2cf09",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e6e7e8",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Lấy trạng thái",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "getState",
+            "methodParams": "{}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Lấy trạng thái",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "2cc3bedd-7858-4813-8618-2d1423fe583b": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 34,
+        "col": 0,
+        "id": "2cc3bedd-7858-4813-8618-2d1423fe583b",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#fbe9e7",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Sấy 50 °C",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setDryTemp",
+            "methodParams": "{\"value\": 50}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Sấy 50 °C",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "744be40f-1c43-4633-8346-3f2e3d9d25f6": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 34,
+        "col": 4,
+        "id": "744be40f-1c43-4633-8346-3f2e3d9d25f6",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#fbe9e7",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Sấy 60 °C",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setDryTemp",
+            "methodParams": "{\"value\": 60}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Sấy 60 °C",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "7bba462e-e178-41f8-a5d2-e3ef58469070": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 34,
+        "col": 8,
+        "id": "7bba462e-e178-41f8-a5d2-e3ef58469070",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#fbe9e7",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Sấy 70 °C",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setDryTemp",
+            "methodParams": "{\"value\": 70}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Sấy 70 °C",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "ec259ca3-6bad-4f46-a3c6-9a643f2de681": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 34,
+        "col": 12,
+        "id": "ec259ca3-6bad-4f46-a3c6-9a643f2de681",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#fbe9e7",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Sấy 80 °C",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setDryTemp",
+            "methodParams": "{\"value\": 80}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Sấy 80 °C",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "a1b491e4-5fa9-4cdf-b0ad-3224f7d74aea": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 34,
+        "col": 16,
+        "id": "a1b491e4-5fa9-4cdf-b0ad-3224f7d74aea",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#fbe9e7",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "🔥 Nhiệt sấy −5 °C",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setDryTemp",
+            "methodParams": "{\"delta\": -5}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "🔥 Nhiệt sấy −5 °C",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "1a2da7ca-135e-4429-9734-3e1c2e0e3c4a": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 34,
+        "col": 20,
+        "id": "1a2da7ca-135e-4429-9734-3e1c2e0e3c4a",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#fbe9e7",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "🔥 Nhiệt sấy +5 °C",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "setDryTemp",
+            "methodParams": "{\"delta\": 5}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "🔥 Nhiệt sấy +5 °C",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "5efe5b3d-ed6d-4121-b82f-5f8fd5f6933b": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 36,
+        "col": 0,
+        "id": "5efe5b3d-ed6d-4121-b82f-5f8fd5f6933b",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#ffebee",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Giả lập: quá nhiệt",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "simulateFault",
+            "methodParams": "{\"type\": \"overheat\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Giả lập: quá nhiệt",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "1767c4fc-2151-49ab-b7c2-a0f6a870beab": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 36,
+        "col": 4,
+        "id": "1767c4fc-2151-49ab-b7c2-a0f6a870beab",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#ffebee",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Giả lập: mất nước",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "simulateFault",
+            "methodParams": "{\"type\": \"no_water\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Giả lập: mất nước",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "06aaca29-6544-4184-90cc-5b8c206272fa": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 36,
+        "col": 8,
+        "id": "06aaca29-6544-4184-90cc-5b8c206272fa",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#ffebee",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Giả lập: nghẽn xả",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "simulateFault",
+            "methodParams": "{\"type\": \"drain_blocked\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Giả lập: nghẽn xả",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "c5cc0d17-757a-46a3-8ae6-1f7ae36cef3a": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 36,
+        "col": 12,
+        "id": "c5cc0d17-757a-46a3-8ae6-1f7ae36cef3a",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#ffebee",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Giả lập: lệch tải",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "simulateFault",
+            "methodParams": "{\"type\": \"unbalance\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Giả lập: lệch tải",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "79da49d7-a808-41a2-aa8d-896c7d5ad124": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 36,
+        "col": 16,
+        "id": "79da49d7-a808-41a2-aa8d-896c7d5ad124",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#ffebee",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Giả lập: mở cửa",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "simulateFault",
+            "methodParams": "{\"type\": \"door\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Giả lập: mở cửa",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "73de292f-ab2d-472d-99f1-32b78c14bb34": {
+        "typeFullFqn": "system.control_widgets.rpcbutton",
+        "isSystemType": true,
+        "bundleAlias": "control_widgets",
+        "typeAlias": "rpcbutton",
+        "type": "rpc",
+        "sizeX": 4,
+        "sizeY": 2,
+        "row": 36,
+        "col": 20,
+        "id": "73de292f-ab2d-472d-99f1-32b78c14bb34",
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#e8f5e9",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 5000,
+            "oneWayElseTwoWay": false,
+            "buttonText": "Tắt giả lập lỗi",
+            "styleButton": {
+              "isRaised": true,
+              "isPrimary": false
+            },
+            "methodName": "simulateFault",
+            "methodParams": "{\"type\": \"none\"}",
+            "showError": true,
+            "requestPersistent": false,
+            "persistentPollingInterval": 5000
+          },
+          "title": "Tắt giả lập lỗi",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {},
+          "targetDeviceAliasIds": [
+            "30c7a734-8875-40ee-acc3-358632c77bff"
+          ],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff"
+          }
+        }
+      },
+      "f264d04d-596d-463e-9e91-7c0e607e97cc": {
+        "typeFullFqn": "system.charts.basic_timeseries",
+        "isSystemType": true,
+        "bundleAlias": "charts",
+        "typeAlias": "basic_timeseries",
+        "type": "timeseries",
+        "sizeX": 12,
+        "sizeY": 7,
+        "row": 38,
+        "col": 0,
+        "id": "f264d04d-596d-463e-9e91-7c0e607e97cc",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "water_temp",
+                  "type": "timeseries",
+                  "label": "Nhiệt độ nước",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.7921958196812747,
+                  "units": "°C",
+                  "decimals": 1
+                },
+                {
+                  "name": "drum_temp",
+                  "type": "timeseries",
+                  "label": "Nhiệt độ buồng sấy",
+                  "color": "#f44336",
+                  "settings": {},
+                  "_hash": 0.02743334473543746,
+                  "units": "°C",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "realtime": {
+              "timewindowMs": 60000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "stack": false,
+            "fontSize": 10,
+            "fontColor": "#545454",
+            "showTooltip": true,
+            "tooltipIndividual": false,
+            "tooltipCumulative": false,
+            "hideZeros": false,
+            "grid": {
+              "verticalLines": true,
+              "horizontalLines": true,
+              "outlineWidth": 1,
+              "color": "#545454",
+              "backgroundColor": null,
+              "tickColor": "#DDDDDD"
+            },
+            "xaxis": {
+              "title": null,
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "min": null,
+              "max": null,
+              "title": null,
+              "showLabels": true,
+              "color": "#545454",
+              "tickSize": null,
+              "tickDecimals": 0,
+              "ticksFormatter": ""
+            },
+            "shadowSize": 4,
+            "smoothLines": false,
+            "comparisonEnabled": false,
+            "xaxisSecond": {
+              "axisPosition": "top",
+              "title": null,
+              "showLabels": true
+            },
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            },
+            "customLegendEnabled": false
+          },
+          "title": "Nhiệt độ (°C)",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "mobileHeight": null,
+          "configMode": "basic",
+          "actions": {},
+          "showTitleIcon": false,
+          "titleIcon": "thermostat",
+          "iconColor": "#1F6BDD",
+          "useDashboardTimewindow": true,
+          "showLegend": true,
+          "legendConfig": {
+            "direction": "row",
+            "position": "bottom",
+            "sortDataKeys": false,
+            "showMin": false,
+            "showMax": true,
+            "showAvg": false,
+            "showTotal": false,
+            "showLatest": true
+          }
+        }
+      },
+      "c528ae17-b3bd-426c-bbe2-49da0e01f956": {
+        "typeFullFqn": "system.charts.basic_timeseries",
+        "isSystemType": true,
+        "bundleAlias": "charts",
+        "typeAlias": "basic_timeseries",
+        "type": "timeseries",
+        "sizeX": 12,
+        "sizeY": 7,
+        "row": 38,
+        "col": 12,
+        "id": "c528ae17-b3bd-426c-bbe2-49da0e01f956",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "cloth_moisture",
+                  "type": "timeseries",
+                  "label": "Độ ẩm vải",
+                  "color": "#009688",
+                  "settings": {},
+                  "_hash": 0.8467770357220589,
+                  "units": "%",
+                  "decimals": 1
+                },
+                {
+                  "name": "humidity",
+                  "type": "timeseries",
+                  "label": "Độ ẩm trong lồng",
+                  "color": "#03a9f4",
+                  "settings": {},
+                  "_hash": 0.8314671953025462,
+                  "units": "%",
+                  "decimals": 1
+                },
+                {
+                  "name": "water_level",
+                  "type": "timeseries",
+                  "label": "Mực nước",
+                  "color": "#3f51b5",
+                  "settings": {},
+                  "_hash": 0.46243514464248103,
+                  "units": "%",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "realtime": {
+              "timewindowMs": 60000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "stack": false,
+            "fontSize": 10,
+            "fontColor": "#545454",
+            "showTooltip": true,
+            "tooltipIndividual": false,
+            "tooltipCumulative": false,
+            "hideZeros": false,
+            "grid": {
+              "verticalLines": true,
+              "horizontalLines": true,
+              "outlineWidth": 1,
+              "color": "#545454",
+              "backgroundColor": null,
+              "tickColor": "#DDDDDD"
+            },
+            "xaxis": {
+              "title": null,
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "min": null,
+              "max": null,
+              "title": null,
+              "showLabels": true,
+              "color": "#545454",
+              "tickSize": null,
+              "tickDecimals": 0,
+              "ticksFormatter": ""
+            },
+            "shadowSize": 4,
+            "smoothLines": false,
+            "comparisonEnabled": false,
+            "xaxisSecond": {
+              "axisPosition": "top",
+              "title": null,
+              "showLabels": true
+            },
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            },
+            "customLegendEnabled": false
+          },
+          "title": "Độ ẩm và mực nước (%)",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "mobileHeight": null,
+          "configMode": "basic",
+          "actions": {},
+          "showTitleIcon": false,
+          "titleIcon": "thermostat",
+          "iconColor": "#1F6BDD",
+          "useDashboardTimewindow": true,
+          "showLegend": true,
+          "legendConfig": {
+            "direction": "row",
+            "position": "bottom",
+            "sortDataKeys": false,
+            "showMin": false,
+            "showMax": true,
+            "showAvg": false,
+            "showTotal": false,
+            "showLatest": true
+          }
+        }
+      },
+      "f7730b4a-624e-43c9-9969-fc1d04c70914": {
+        "typeFullFqn": "system.charts.basic_timeseries",
+        "isSystemType": true,
+        "bundleAlias": "charts",
+        "typeAlias": "basic_timeseries",
+        "type": "timeseries",
+        "sizeX": 12,
+        "sizeY": 7,
+        "row": 45,
+        "col": 0,
+        "id": "f7730b4a-624e-43c9-9969-fc1d04c70914",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "motor_rpm",
+                  "type": "timeseries",
+                  "label": "Tốc độ (rpm)",
+                  "color": "#9c27b0",
+                  "settings": {},
+                  "_hash": 0.02961458628056657,
+                  "units": "rpm",
+                  "decimals": 0
+                },
+                {
+                  "name": "power_w",
+                  "type": "timeseries",
+                  "label": "Công suất (W)",
+                  "color": "#ff9800",
+                  "settings": {},
+                  "_hash": 0.07999655322124843,
+                  "units": "W",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "realtime": {
+              "timewindowMs": 60000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "stack": false,
+            "fontSize": 10,
+            "fontColor": "#545454",
+            "showTooltip": true,
+            "tooltipIndividual": false,
+            "tooltipCumulative": false,
+            "hideZeros": false,
+            "grid": {
+              "verticalLines": true,
+              "horizontalLines": true,
+              "outlineWidth": 1,
+              "color": "#545454",
+              "backgroundColor": null,
+              "tickColor": "#DDDDDD"
+            },
+            "xaxis": {
+              "title": null,
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "min": null,
+              "max": null,
+              "title": null,
+              "showLabels": true,
+              "color": "#545454",
+              "tickSize": null,
+              "tickDecimals": 0,
+              "ticksFormatter": ""
+            },
+            "shadowSize": 4,
+            "smoothLines": false,
+            "comparisonEnabled": false,
+            "xaxisSecond": {
+              "axisPosition": "top",
+              "title": null,
+              "showLabels": true
+            },
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            },
+            "customLegendEnabled": false
+          },
+          "title": "Động cơ và công suất",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "mobileHeight": null,
+          "configMode": "basic",
+          "actions": {},
+          "showTitleIcon": false,
+          "titleIcon": "thermostat",
+          "iconColor": "#1F6BDD",
+          "useDashboardTimewindow": true,
+          "showLegend": true,
+          "legendConfig": {
+            "direction": "row",
+            "position": "bottom",
+            "sortDataKeys": false,
+            "showMin": false,
+            "showMax": true,
+            "showAvg": false,
+            "showTotal": false,
+            "showLatest": true
+          }
+        }
+      },
+      "c5337b90-6da1-423a-a40f-dc20eeed77ac": {
+        "typeFullFqn": "system.charts.basic_timeseries",
+        "isSystemType": true,
+        "bundleAlias": "charts",
+        "typeAlias": "basic_timeseries",
+        "type": "timeseries",
+        "sizeX": 12,
+        "sizeY": 7,
+        "row": 45,
+        "col": 12,
+        "id": "c5337b90-6da1-423a-a40f-dc20eeed77ac",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "state_code",
+                  "type": "timeseries",
+                  "label": "Mã trạng thái",
+                  "color": "#607d8b",
+                  "settings": {},
+                  "_hash": 0.30231369661351604,
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "realtime": {
+              "timewindowMs": 60000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "stack": false,
+            "fontSize": 10,
+            "fontColor": "#545454",
+            "showTooltip": true,
+            "tooltipIndividual": false,
+            "tooltipCumulative": false,
+            "hideZeros": false,
+            "grid": {
+              "verticalLines": true,
+              "horizontalLines": true,
+              "outlineWidth": 1,
+              "color": "#545454",
+              "backgroundColor": null,
+              "tickColor": "#DDDDDD"
+            },
+            "xaxis": {
+              "title": null,
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "min": null,
+              "max": null,
+              "title": null,
+              "showLabels": true,
+              "color": "#545454",
+              "tickSize": null,
+              "tickDecimals": 0,
+              "ticksFormatter": ""
+            },
+            "shadowSize": 4,
+            "smoothLines": false,
+            "comparisonEnabled": false,
+            "xaxisSecond": {
+              "axisPosition": "top",
+              "title": null,
+              "showLabels": true
+            },
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            },
+            "customLegendEnabled": false
+          },
+          "title": "Mã trạng thái (0 Sẵn sàng · 1 Cấp nước · 2 Giặt · 3 Xả · 4 Giũ · 5 Vắt · 6 Sấy · 7 Nguội · 8 Xong · 9 Dừng · 10 Lỗi · 11 Hẹn giờ)",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "mobileHeight": null,
+          "configMode": "basic",
+          "actions": {},
+          "showTitleIcon": false,
+          "titleIcon": "thermostat",
+          "iconColor": "#1F6BDD",
+          "useDashboardTimewindow": true,
+          "showLegend": true,
+          "legendConfig": {
+            "direction": "row",
+            "position": "bottom",
+            "sortDataKeys": false,
+            "showMin": false,
+            "showMax": true,
+            "showAvg": false,
+            "showTotal": false,
+            "showLatest": true
+          }
+        }
+      },
+      "aab880f6-28aa-45d9-a599-75ddd84b9762": {
+        "typeFullFqn": "system.cards.timeseries_table",
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "timeseries_table",
+        "type": "timeseries",
+        "sizeX": 24,
+        "sizeY": 7,
+        "row": 52,
+        "col": 0,
+        "id": "aab880f6-28aa-45d9-a599-75ddd84b9762",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "30c7a734-8875-40ee-acc3-358632c77bff",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "last_event",
+                  "type": "timeseries",
+                  "label": "Sự kiện",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.6021137850702779
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "enableSearch": true,
+            "enableSelectColumnDisplay": true,
+            "enableStickyHeader": true,
+            "enableStickyAction": true,
+            "showCellActionsMenu": true,
+            "reserveSpaceForHiddenAction": "true",
+            "showTimestamp": true,
+            "dateFormat": {
+              "format": "yyyy-MM-dd HH:mm:ss"
+            },
+            "displayPagination": true,
+            "useEntityLabel": false,
+            "defaultPageSize": 10,
+            "pageStepCount": 3,
+            "pageStepIncrement": 10,
+            "hideEmptyLines": true,
+            "disableStickyHeader": false,
+            "useRowStyleFunction": false,
+            "rowStyleFunction": "",
+            "sortOrder": {
+              "property": "createdTime",
+              "direction": "DESC"
+            }
+          },
+          "title": "Nhật ký sự kiện",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "padding": "5px 10px 5px 10px"
+          },
+          "useDashboardTimewindow": true,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "showTitleIcon": false,
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "configMode": "basic",
+          "titleFont": null,
+          "titleColor": null,
+          "titleIcon": null
+        }
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Máy giặt sấy thông minh",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "f1ca2a2e-c943-4f3f-9634-dc7b5af8baeb": {
+                "sizeX": 7,
+                "sizeY": 4,
+                "row": 0,
+                "col": 0
+              },
+              "53d1d85b-442b-42a1-a6c9-a6196d5ef0ea": {
+                "sizeX": 8,
+                "sizeY": 4,
+                "row": 0,
+                "col": 7
+              },
+              "d2810f41-88b8-4161-a444-1fd6f29d9465": {
+                "sizeX": 9,
+                "sizeY": 4,
+                "row": 0,
+                "col": 15
+              },
+              "5c52286b-5b11-4dd0-9ed9-db24bec736b8": {
+                "sizeX": 24,
+                "sizeY": 3,
+                "row": 4,
+                "col": 0
+              },
+              "0ef37cb9-7595-47d5-8f10-71e95f24c203": {
+                "sizeX": 24,
+                "sizeY": 4,
+                "row": 7,
+                "col": 0
+              },
+              "5f96b948-dfd6-4251-a798-72f486dadfc9": {
+                "sizeX": 6,
+                "sizeY": 3,
+                "row": 11,
+                "col": 0
+              },
+              "b55d2853-9d2a-492e-b800-00df45969952": {
+                "sizeX": 6,
+                "sizeY": 3,
+                "row": 11,
+                "col": 6
+              },
+              "0c3bfacb-2c4f-4db7-9742-9d775ba946e4": {
+                "sizeX": 6,
+                "sizeY": 3,
+                "row": 11,
+                "col": 12
+              },
+              "7f230270-6e3c-492c-9472-c963fa615a61": {
+                "sizeX": 6,
+                "sizeY": 3,
+                "row": 11,
+                "col": 18
+              },
+              "f4d4a541-a297-45aa-9ca6-e53ddc78dd4a": {
+                "sizeX": 6,
+                "sizeY": 5,
+                "row": 14,
+                "col": 0
+              },
+              "9fb0909e-8a7e-49c0-ab10-ddc6189905d9": {
+                "sizeX": 6,
+                "sizeY": 5,
+                "row": 14,
+                "col": 6
+              },
+              "6b3c5d78-f254-4aec-840f-9a459886e7f9": {
+                "sizeX": 6,
+                "sizeY": 5,
+                "row": 14,
+                "col": 12
+              },
+              "5cb2e5a9-d1da-473c-8db5-c8c2825ccdb0": {
+                "sizeX": 6,
+                "sizeY": 5,
+                "row": 14,
+                "col": 18
+              },
+              "db00c2e1-6b02-4dbd-9dc5-80f7dea4c47e": {
+                "sizeX": 4,
+                "sizeY": 3,
+                "row": 19,
+                "col": 0
+              },
+              "4bb0cb4b-c9c2-45db-af62-00d7df555ad8": {
+                "sizeX": 4,
+                "sizeY": 3,
+                "row": 19,
+                "col": 4
+              },
+              "a720e12a-350e-4d82-8e4c-e2168ec00a1c": {
+                "sizeX": 4,
+                "sizeY": 3,
+                "row": 19,
+                "col": 8
+              },
+              "e4e7a8c4-2803-49da-8145-68c1bca18d6e": {
+                "sizeX": 4,
+                "sizeY": 3,
+                "row": 19,
+                "col": 12
+              },
+              "3c5f8735-62a9-41a7-8260-0cad6c5d42b2": {
+                "sizeX": 4,
+                "sizeY": 3,
+                "row": 19,
+                "col": 16
+              },
+              "c8d89ae2-4552-4eda-8cdd-f0789ff62ce4": {
+                "sizeX": 4,
+                "sizeY": 3,
+                "row": 19,
+                "col": 20
+              },
+              "7047b653-5708-453c-b329-13ef729b2a96": {
+                "sizeX": 10,
+                "sizeY": 4,
+                "row": 22,
+                "col": 0
+              },
+              "34e0671b-0187-4807-9a59-617ef4aeaf50": {
+                "sizeX": 14,
+                "sizeY": 4,
+                "row": 22,
+                "col": 10
+              },
+              "137e54eb-ebc4-4751-b52b-c895cc4bfd7e": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 26,
+                "col": 0
+              },
+              "a73973ad-f5f5-4375-a2ef-e599b381a712": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 26,
+                "col": 4
+              },
+              "9d10059c-25ab-4d08-8e37-761fba7caced": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 26,
+                "col": 8
+              },
+              "b3f6cfb4-5cab-4791-b509-5c49632e95c4": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 26,
+                "col": 12
+              },
+              "ad1a65ce-e460-42e6-a6e2-8bf9a4c6f59a": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 26,
+                "col": 16
+              },
+              "bd45dc94-0b2b-4ecd-bc7c-62e86db6889a": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 26,
+                "col": 20
+              },
+              "73fb3817-9265-4b23-964f-9b99a6aec84c": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 28,
+                "col": 0
+              },
+              "fa275adf-e89f-43c7-9e0f-e5f7e74245b4": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 28,
+                "col": 4
+              },
+              "769af2ae-76ba-498a-ae90-581d67304db4": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 28,
+                "col": 8
+              },
+              "bc13f56d-132c-48d9-a54b-08f29b387a86": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 28,
+                "col": 12
+              },
+              "9b2f5f09-a100-43db-8263-2a8c1922ff87": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 28,
+                "col": 16
+              },
+              "4c7cf329-2370-4c48-93e8-d07b98112128": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 28,
+                "col": 20
+              },
+              "3a238bba-039e-43bc-a85f-b18a2b082963": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 30,
+                "col": 0
+              },
+              "81fd925d-4896-427c-88d8-aaf18217658e": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 30,
+                "col": 4
+              },
+              "5174f605-56f3-40a5-a77f-0ac1e65512fb": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 30,
+                "col": 8
+              },
+              "a686f3a8-823f-41ea-aea5-2951d8701657": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 30,
+                "col": 12
+              },
+              "a619bfa1-151d-4ee4-8870-4d3221c92f38": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 30,
+                "col": 16
+              },
+              "ffb57bfd-9a57-4593-89bd-53796773d67f": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 30,
+                "col": 20
+              },
+              "050a5957-59a2-4e81-a4b9-344e0090e558": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 32,
+                "col": 0
+              },
+              "c0cb637c-7eb6-491a-9539-451434808cf8": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 32,
+                "col": 4
+              },
+              "181a164c-85ae-4ccd-8485-26dae5b129df": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 32,
+                "col": 8
+              },
+              "6bf40ffd-5636-4a4e-8c13-71f414d47d52": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 32,
+                "col": 12
+              },
+              "43aadab1-f070-4548-9eb9-dc71d5d2e60e": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 32,
+                "col": 16
+              },
+              "c0b70ad9-7b80-43c4-8a70-738ea6b2cf09": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 32,
+                "col": 20
+              },
+              "2cc3bedd-7858-4813-8618-2d1423fe583b": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 34,
+                "col": 0
+              },
+              "744be40f-1c43-4633-8346-3f2e3d9d25f6": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 34,
+                "col": 4
+              },
+              "7bba462e-e178-41f8-a5d2-e3ef58469070": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 34,
+                "col": 8
+              },
+              "ec259ca3-6bad-4f46-a3c6-9a643f2de681": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 34,
+                "col": 12
+              },
+              "a1b491e4-5fa9-4cdf-b0ad-3224f7d74aea": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 34,
+                "col": 16
+              },
+              "1a2da7ca-135e-4429-9734-3e1c2e0e3c4a": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 34,
+                "col": 20
+              },
+              "5efe5b3d-ed6d-4121-b82f-5f8fd5f6933b": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 36,
+                "col": 0
+              },
+              "1767c4fc-2151-49ab-b7c2-a0f6a870beab": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 36,
+                "col": 4
+              },
+              "06aaca29-6544-4184-90cc-5b8c206272fa": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 36,
+                "col": 8
+              },
+              "c5cc0d17-757a-46a3-8ae6-1f7ae36cef3a": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 36,
+                "col": 12
+              },
+              "79da49d7-a808-41a2-aa8d-896c7d5ad124": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 36,
+                "col": 16
+              },
+              "73de292f-ab2d-472d-99f1-32b78c14bb34": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 36,
+                "col": 20
+              },
+              "f264d04d-596d-463e-9e91-7c0e607e97cc": {
+                "sizeX": 12,
+                "sizeY": 7,
+                "row": 38,
+                "col": 0
+              },
+              "c528ae17-b3bd-426c-bbe2-49da0e01f956": {
+                "sizeX": 12,
+                "sizeY": 7,
+                "row": 38,
+                "col": 12
+              },
+              "f7730b4a-624e-43c9-9969-fc1d04c70914": {
+                "sizeX": 12,
+                "sizeY": 7,
+                "row": 45,
+                "col": 0
+              },
+              "c5337b90-6da1-423a-a40f-dc20eeed77ac": {
+                "sizeX": 12,
+                "sizeY": 7,
+                "row": 45,
+                "col": 12
+              },
+              "aab880f6-28aa-45d9-a599-75ddd84b9762": {
+                "sizeX": 24,
+                "sizeY": 7,
+                "row": 52,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#eceff1",
+              "color": "rgba(0,0,0,0.870588)",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": true,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": false,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "30c7a734-8875-40ee-acc3-358632c77bff": {
+        "id": "30c7a734-8875-40ee-acc3-358632c77bff",
+        "alias": "WasherDryer",
+        "filter": {
+          "type": "entityName",
+          "resolveMultiple": false,
+          "entityType": "DEVICE",
+          "entityNameFilter": "Wash_Dryer"
+        }
+      }
+    },
+    "filters": {},
+    "timewindow": {
+      "displayValue": "",
+      "hideInterval": false,
+      "hideAggregation": false,
+      "hideAggInterval": false,
+      "selectedTab": 0,
+      "realtime": {
+        "realtimeType": 0,
+        "interval": 1000,
+        "timewindowMs": 600000
+      },
+      "history": {
+        "historyType": 0,
+        "interval": 1000,
+        "timewindowMs": 600000
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 25000
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": true,
+      "showDashboardsSelect": true,
+      "showEntitiesSelect": true,
+      "showDashboardTimewindow": true,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true,
+      "titleColor": "rgba(0,0,0,0.870588)",
+      "showDashboardLogo": false,
+      "dashboardLogoUrl": null,
+      "hideToolbar": false,
+      "showFilters": true,
+      "showUpdateDashboardImage": true,
+      "dashboardCss": ""
+    }
+  },
+  "name": "Máy giặt sấy thông minh"
+}

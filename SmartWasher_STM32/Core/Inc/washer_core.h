@@ -264,6 +264,20 @@ public:
     return OK;
   }
 
+  // Hẹn theo epoch UTC do máy cầu nối cung cấp (Proteus không có RTC tích hợp).
+  uint8_t setTimerEpoch(uint32_t target, uint8_t p = NO_PROGRAM) {
+    if (p == NO_PROGRAM) p = selected;
+    if (!isIdle(state)) return E_TIMER_BUSY;
+    uint8_t e = checkCanStart(p); if (e) return e;
+    uint32_t now = clock ? clock() : 0;
+    if (!now) return E_NO_CLOCK;
+    if (target <= now || target - now > 86400UL) return E_BAD_TIME;
+    timer_at = target; timer_left_s = 0;
+    state = WAITING; timer_program = selected = p;
+    event(EV_TIMER_AT, p, (int16_t)((target % 86400UL) / 60UL));
+    return OK;
+  }
+
   uint8_t cancelTimer() {
     if (state != WAITING) return E_NO_TIMER;
     state = IDLE; timer_left_s = 0; timer_at = 0; timer_program = NO_PROGRAM;

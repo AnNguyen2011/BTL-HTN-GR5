@@ -1,0 +1,6 @@
+# PlatformIO generated files
+SmartWasher_YoloUno/.pio/
+
+# Python caches
+**/__pycache__/
+*.py[cod]

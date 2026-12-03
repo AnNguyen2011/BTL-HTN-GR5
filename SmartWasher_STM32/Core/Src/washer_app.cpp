@@ -40,8 +40,8 @@
 using namespace wd;
 
 // ------------------------------------------------------------- chân
-// Quy ước thời gian thống nhất: 1 giây thực = 60 giây mô phỏng.
-const float SIMULATION_TIME_SCALE = 60.0f;
+// Đồng bộ mặc định với Core IoT Python: 1 giây thực = 20 giây mô phỏng.
+const float SIMULATION_TIME_SCALE = 20.0f;
 const uint32_t UI_UPDATE_INTERVAL_MS = 1000UL;
 const uint32_t VT_SUMMARY_INTERVAL_MS = 30000UL;
 const uint8_t PIN_VALVE = 2, PIN_PUMP = 3, PIN_HEATER = 4, PIN_FAN = 5, PIN_MOTOR = 6;
@@ -50,6 +50,10 @@ const uint8_t ADC_BUTTONS = 0, ADC_LM35 = 4;                         // kênh AD
 
 LiquidCrystal lcd(12, 11, 10, 9, 8, 7);
 WasherDryer m;
+uint32_t bridge_epoch, bridge_epoch_tick;
+uint32_t bridgeClock() {
+  return bridge_epoch ? bridge_epoch + (millis() - bridge_epoch_tick) / 1000UL : 0;
+}
 
 // ------------------------------------------------------------- chữ ASCII cho LCD (trong flash)
 const char S0[] PROGMEM = "SAN SANG";  const char S1[] PROGMEM = "CAP NUOC";  const char S2[] PROGMEM = "GIAT";
@@ -73,7 +77,10 @@ const char M9[] PROGMEM = "close";   const char M10[] PROGMEM = "clear";    cons
 const char M12[] PROGMEM = "timer";  const char M13[] PROGMEM = "cancel";   const char M14[] PROGMEM = "fault";
 const char M15[] PROGMEM = "get";
 const char *const METHOD_TXT[] PROGMEM = {M0, M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15};
-enum LocalCmd : uint8_t { C_DRYDELTA = 100, C_HELP, C_DIAG, C_IOT };      // lệnh chỉ có ở bản Proteus
+enum LocalCmd : uint8_t {
+  C_DRYDELTA = 100, C_HELP, C_DIAG, C_IOT,
+  C_CFG_WASH, C_CFG_DRY, C_CFG_SPIN, C_CFG_SCALE, C_CLOCK, C_TIMER_EPOCH
+};
 
 // ------------------------------------------------------------- ghép chuỗi gọn (thay snprintf, tiết kiệm ~1,2 KB flash)
 struct Line {
@@ -96,8 +103,8 @@ struct Line {
 uint32_t last_tick_ms, next_scan, next_report, next_lcd, beep_until;
 uint8_t lcd_page, btn_last = 0xFF, btn_stable, door_last = 2;
 bool btn_armed;              // nút chỉ có hiệu lực sau khi đã thấy "không nhấn" (A0 ≈ 5 V)
-bool stopped;                // đã bấm STOP: START chạy tiếp, RESET hủy mẻ
 bool iot_mode;               // false: Virtual Terminal hiện chữ dễ đọc; true: dòng T:/E:/R: cho cầu nối CoreIoT
+bool serial_command;          // chỉ trả R: cho RPC đi từ UART, không cho nút vật lý chiếm phản hồi
 bool vt_summary = true;      // in bảng cài đặt ở lần báo cáo kế tiếp
 // Lịch báo cáo dùng millis(): trạng thái 1 s, bảng cài đặt 30 s.
 bool vt_force;               // in dòng trạng thái ngay (sau lệnh / sự kiện)
@@ -162,8 +169,7 @@ void vtReport() {
   lastStatusMs = now;
 
   uint8_t st = m.state;
-  if (st == PAUSED && stopped) printP(PSTR("DA STOP"));
-  else printT(STATE_TXT, st);
+  printT(STATE_TXT, st);
 
   if (isActive(st) || st == PAUSED) {
     uint16_t r = (uint16_t)m.remainingS();
@@ -192,7 +198,7 @@ void vtReport() {
   Serial.println();
 }
 
-// T:<33 trường> - thứ tự cố định, xem T_FIELDS trong bridge_proteus.py
+// T: thứ tự cố định, xem T_FIELDS trong bridge_proteus.py
 void report() {
   if (!iot_mode) { vtReport(); return; }               // Virtual Terminal: chữ dễ đọc
   uint8_t sp = m.shownProgram();
@@ -207,10 +213,11 @@ void report() {
   printField(m.ledMode());
   printField((m.heater ? 1 : 0) | (m.fan ? 2 : 0) | (m.pump ? 4 : 0) | (m.inlet_valve ? 8 : 0) | (m.door_open ? 16 : 0) |
              (m.door_locked ? 32 : 0) | (m.detergent ? 64 : 0) | (m.recovering ? 128 : 0));
-  printField(isnan(dry) ? 0 : (int32_t)lroundf(dry)); printField(isnan(m.user_dry_temp) ? 0 : 1);
+  printField(isnan(dry) ? 0 : (int32_t)lroundf(dry * 10)); printField(isnan(m.user_dry_temp) ? 0 : 1);
   printX(m.load_kg, 10); printField(m.timerMinutesLeft()); printField(m.cmd_count); printField(m.last_cmd);
   printField(m.last_err); printX(m.ambient, 10);
-  Serial.println((int32_t)lroundf(m.time_scale));
+  printField((int32_t)lroundf(m.time_scale)); printField(m.last_arg);
+  Serial.println(isnan(m.washTemp(sp)) ? 0 : (int32_t)lroundf(m.washTemp(sp) * 10));
 }
 
 // E:<mã>,<a>,<b> - sự kiện (cầu nối dịch sang tiếng Việt)
@@ -228,7 +235,7 @@ void printEvent(const Event &e) {
     case EV_TIMER_CANCEL:     printP(PSTR("Huy hen gio")); break;
     case EV_TIMER_FAIL:       printP(PSTR("Hen gio khong chay duoc")); break;
     case EV_INTENSITY:        printP(PSTR("Cuong do: ")); printT(INT_TXT, e.a); break;
-    case EV_PAUSE:            printP(stopped ? PSTR("STOP: dung giua chung - START de chay tiep, RESET de huy me") : PSTR("Tam dung")); break;
+    case EV_PAUSE:            printP(PSTR("Tam dung")); break;
     case EV_RESUME:           printP(PSTR("Tiep tuc")); break;
     case EV_STOP:             printP(PSTR("Dung")); break;
     case EV_RESET:            printP(PSTR("RESET: huy me, xa nuoc va lam nguoi an toan")); break;
@@ -264,7 +271,7 @@ void diag() {
   Serial.print(F(" A0=")); Serial.print(a0 < 0 ? -1 : a0 * (long)VREF_MV / 1023); Serial.print(F("mV"));
   Serial.print(a0 > 700 ? F("[OK]") : a0 >= 0 && a0 < 46 ? F("[0V: R1/" S_NGUON "?]") : F("[dang nhan]"));
   Serial.print(F(" LM35=")); Serial.print(a4 < 0 ? -1 : a4 * (long)(VREF_MV / 10) / 1023); Serial.print(F("C"));
-  Serial.print(F(" Toc do mo phong=")); Serial.print((int)SIMULATION_TIME_SCALE); Serial.print(F("x (co dinh)"));
+  Serial.print(F(" Toc do mo phong=")); Serial.print((int)lroundf(m.time_scale)); Serial.print(F("x"));
   Serial.print(F(" cua=")); Serial.print(digitalRead(PIN_DOOR) == LOW ? F("DONG") : F("MO"));
   Serial.print(F(" nut=")); Serial.println(btn_armed ? F("san_sang") : F("CHUA(A0 chua len " S_NGUON ")"));
 }
@@ -276,7 +283,33 @@ uint8_t methodId(const char *s) {
   if (!strcmp_P(s, PSTR("help"))) return C_HELP;
   if (!strcmp_P(s, PSTR("diag"))) return C_DIAG;
   if (!strcmp_P(s, PSTR("iot"))) return C_IOT;
+  if (!strcmp_P(s, PSTR("cfgwash"))) return C_CFG_WASH;
+  if (!strcmp_P(s, PSTR("cfgdry"))) return C_CFG_DRY;
+  if (!strcmp_P(s, PSTR("cfgspin"))) return C_CFG_SPIN;
+  if (!strcmp_P(s, PSTR("cfgscale"))) return C_CFG_SCALE;
+  if (!strcmp_P(s, PSTR("clock"))) return C_CLOCK;
+  if (!strcmp_P(s, PSTR("timerat"))) return C_TIMER_EPOCH;
   return M_UNKNOWN;
+}
+
+// Parse the decimal command values without pulling newlib's large strtod implementation.
+float parseDecimal(const char *s) {
+  bool negative = false;
+  uint32_t whole = 0, fraction = 0, scale = 1;
+  if (*s == '-' || *s == '+') negative = (*s++ == '-');
+  while (*s >= '0' && *s <= '9') {
+    if (whole < 1000000UL) whole = whole * 10UL + (uint8_t)(*s - '0');
+    ++s;
+  }
+  if (*s == '.') {
+    ++s;
+    for (uint8_t digits = 0; digits < 6 && *s >= '0' && *s <= '9'; ++digits, ++s) {
+      fraction = fraction * 10UL + (uint8_t)(*s - '0');
+      scale *= 10UL;
+    }
+  }
+  float value = (float)whole + (scale > 1 ? (float)fraction / (float)scale : 0.0f);
+  return negative ? -value : value;
 }
 
 void runCommand(uint8_t id, const char *arg) {
@@ -286,36 +319,50 @@ void runCommand(uint8_t id, const char *arg) {
   switch (id) {
     case M_SELECT:       err = has ? m.selectProgram(a) : (uint8_t)E_BAD_PROGRAM; break;
     case M_DETERGENT:    err = m.addDetergent(); break;
-    case M_DRYTEMP:      err = has ? m.setDryTemp(a, NAN) : (uint8_t)E_BAD_VALUE; break;
-    case C_DRYDELTA:     mid = M_DRYTEMP; err = has ? m.setDryTemp(NAN, a) : (uint8_t)E_BAD_VALUE; break;
-    case M_START:                                        // đang STOP/tạm dừng -> chạy tiếp từ chỗ đã dừng
-      if (m.state == PAUSED) { mid = M_RESUME; err = m.resume(); }
-      else err = m.start(has ? (uint8_t)a : (uint8_t)NO_PROGRAM);
-      break;
+    case M_DRYTEMP:      err = has ? m.setDryTemp(parseDecimal(arg), NAN) : (uint8_t)E_BAD_VALUE; break;
+    case C_DRYDELTA:     mid = M_DRYTEMP; err = has ? m.setDryTemp(NAN, parseDecimal(arg)) : (uint8_t)E_BAD_VALUE; break;
+    case M_START:        err = m.start(has ? (uint8_t)a : (uint8_t)NO_PROGRAM); break;
     case M_PAUSE:        err = m.pause(); break;
     case M_RESUME:       err = m.resume(); break;
-    case M_STOP:                                         // STOP = dừng giữ nguyên tiến trình (nước, xà phòng còn trong lồng)
-      if (m.state == WAITING) err = m.cancelTimer();
-      else if (m.state == PAUSED) { stopped = true; err = OK; }
-      else { err = m.pause(); if (err == OK) stopped = true; }
-      break;
-    case M_RESET:                                        // chỉ RESET khi đã STOP (hủy mẻ, xả nước an toàn) hoặc khi đang lỗi
-      if (m.state == FAULT || (m.state == PAUSED && stopped)) {
-        bool soap = m.program_key != NO_PROGRAM && needsDetergent(m.program_key);
-        err = m.reset();
-        if (err == OK && soap) m.detergent = true;         // mẻ bị hủy giữa chừng: không bắt đổ lại xà phòng
-      } else err = E_NOT_PAUSED;
-      break;
+    case M_STOP:         err = m.stop(); break;           // dừng và xả/làm nguội an toàn như Core IoT sim
+    case M_RESET:        err = m.reset(); break;
     case M_OPEN_DOOR:    err = m.openDoor(); break;
     case M_CLOSE_DOOR:   err = m.closeDoor(); break;
     case M_CLEAR_FAULT:  err = m.clearFault(); break;
     case M_INTENSITY:    err = m.setIntensity(a); break;
-    case M_TIMER:        err = has ? m.setTimerMinutes(a) : (uint8_t)E_BAD_VALUE; break;
+    case M_TIMER: {
+      uint8_t p = NO_PROGRAM;
+      const char *second = has ? strchr(arg, ' ') : 0;
+      if (second) {
+        int16_t parsed = atoi(second + 1);
+        if (parsed >= 0 && parsed < NUM_PROGRAMS) p = (uint8_t)parsed;
+        else { err = E_BAD_PROGRAM; break; }
+      }
+      err = has ? m.setTimerMinutes(parseDecimal(arg), p) : (uint8_t)E_BAD_VALUE;
+      break;
+    }
+    case C_TIMER_EPOCH: {
+      if (!has) { err = E_BAD_VALUE; break; }
+      uint32_t epoch = (uint32_t)strtoul(arg, 0, 10);
+      const char *second = strchr(arg, ' ');
+      int16_t p = second ? atoi(second + 1) : -1;
+      if (p < -1 || p >= NUM_PROGRAMS) { err = E_BAD_PROGRAM; break; }
+      a = p; mid = M_TIMER;
+      err = m.setTimerEpoch(epoch, p < 0 ? NO_PROGRAM : (uint8_t)p);
+      break;
+    }
     case M_CANCEL_TIMER: err = m.cancelTimer(); break;
     case M_SIM_FAULT:    err = m.simulateFault((uint8_t)a); break;
     case M_GET_STATE:    vt_summary = true; break;        // Virtual Terminal: in lại bảng cài đặt
     case C_DIAG:         diag(); return;
     case C_IOT:          iot_mode = !has || a != 0; return;   // cầu nối gửi "iot" khi kết nối
+    case C_CFG_WASH:     if (has) m.setWashTempCfg(parseDecimal(arg)); else err = E_BAD_VALUE; if (!err) { report(); return; } break;
+    case C_CFG_DRY:      if (has) m.setDryTempCfg(parseDecimal(arg)); else err = E_BAD_VALUE; if (!err) { report(); return; } break;
+    case C_CFG_SPIN:     if (has) m.setSpinCfg(parseDecimal(arg)); else err = E_BAD_VALUE; if (!err) { report(); return; } break;
+    case C_CFG_SCALE:    if (has) m.setTimeScale(parseDecimal(arg)); else err = E_BAD_VALUE; if (!err) { report(); return; } break;
+    case C_CLOCK:
+      if (has) { bridge_epoch = (uint32_t)strtoul(arg, 0, 10); bridge_epoch_tick = millis(); }
+      return;
     case C_HELP:
       Serial.println(F("Lenh: select 0-5|start|pause|resume|stop|reset|detergent|open|close|clear|"
                        "intensity 1-3|drytemp 40-80|drydelta n|timer phut|cancel|fault 0/1/2/4/8/16|get|diag"));
@@ -323,9 +370,8 @@ void runCommand(uint8_t id, const char *arg) {
     default:             mid = M_UNKNOWN; err = E_UNKNOWN_METHOD; break;
   }
   // Không tăng thời gian mô phỏng khi nhận lệnh; loop() là nơi duy nhất gọi m.tick().
-  if (m.state != PAUSED) stopped = false;
   m.logCmd(mid, err, a);
-  if (iot_mode) { Serial.print(F("R:")); Serial.print(mid); Serial.print(','); Serial.println(err); }
+  if (iot_mode && serial_command) { Serial.print(F("R:")); Serial.print(mid); Serial.print(','); Serial.println(err); }
   else if (err) {
     printP(PSTR(">> Tu choi: "));
     switch (err) {
@@ -402,7 +448,7 @@ void scanButtons() {
 
   if (b == 0xFF) btn_armed = true;
 
-  if (b != lastDebug) {
+  if (!iot_mode && b != lastDebug) {
     lastDebug = b;
 
     Serial.print(F("ADC PA0 = "));
@@ -417,8 +463,10 @@ void scanButtons() {
 
   if (b == btn_last) {
     if (btn_stable < 3 && ++btn_stable == 3 && b != 0xFF) {
-      Serial.print(F("BUTTON ACCEPTED = "));
-      Serial.println(b);
+      if (!iot_mode) {
+        Serial.print(F("BUTTON ACCEPTED = "));
+        Serial.println(b);
+      }
       onButton(b);
     }
   } else {
@@ -436,7 +484,9 @@ void readSerial() {
       rx[rx_len] = 0; rx_len = 0;
       char *arg = strchr(rx, ' ');
       if (arg) { *arg++ = 0; while (*arg == ' ') arg++; }
+      serial_command = true;
       runCommand(methodId(rx), arg);
+      serial_command = false;
     } else if (rx_len < sizeof(rx) - 1) rx[rx_len++] = c;
   }
 }
@@ -476,7 +526,7 @@ void updateLcd() {
   else if (st == WAITING) l1.P(PSTR("HEN GIO ")).U(m.timerMinutesLeft()).P(PSTR(" phut"));
   else {
     uint16_t r = (uint16_t)m.remainingS();
-    if (st == PAUSED) l1.P(stopped ? PSTR("DA STOP") : PSTR("TAM DUNG")); else l1.T(STATE_TXT, st);
+    if (st == PAUSED) l1.P(PSTR("TAM DUNG")); else l1.T(STATE_TXT, st);
     l1.Fill(10).U(r / 60, 3).C(':').U(r % 60, 2, '0');
   }
 
@@ -506,7 +556,7 @@ void readSensors() {
     float c = t * ((VREF_MV / 10) / 1023.0f);
     if (c > 5 && c < 50) m.ambient = c;
   }
-  // Tốc độ mô phỏng được cố định ở SIMULATION_TIME_SCALE, không lấy từ biến trở.
+  // Tốc độ mô phỏng do shared attribute timeScale điều chỉnh, không lấy từ biến trở.
 }
 
 // ------------------------------------------------------------- tự kiểm tra lúc bật
@@ -535,6 +585,7 @@ void setup() {
   for (uint8_t i = 0; i < sizeof outs; i++) pinMode(outs[i], OUTPUT);
   pinMode(PIN_DOOR, INPUT_PULLUP);
   Serial.begin(9600);
+  m.clock = bridgeClock;
   lcd.begin(16, 2);
   Serial.println(F("Smart Washing Machine"));
   Serial.println(F("Go 'help' de xem lenh, 'diag' de kiem tra mach"));
