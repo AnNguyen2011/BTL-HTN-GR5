@@ -59,8 +59,7 @@ Yolo UNO and Python each connect to CoreIoT through the MQTT Device API and can 
 | `04_CoreIoT/HUONG_DAN.md` | Hướng dẫn cấu hình thiết bị, chạy mô phỏng và import dashboard |
 | `04_CoreIoT/test_washer_dryer.py` | Bộ kiểm thử state model Python |
 | `SmartWasher_YoloUno/PLAN.md` | Ghi chú phần cứng, ánh xạ chân và quy trình kiểm tra Yolo UNO |
-| `Link video demo BTL-GR5.docx` | Tài liệu liên kết video demo |
-| `SWMthuyettrinh.pptx .pptx` | Tệp thuyết trình được cung cấp cùng dự án |
+| `SWM_report_Group5.pptm` | Báo cáo tổng kết và thuyết trình nhóm |
 
 ## Mô hình máy giặt sấy
 
